@@ -1,0 +1,8 @@
+@import "common/transition.scss";
+@import "icon.scss";
+
+.ellipsis-style {
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+}

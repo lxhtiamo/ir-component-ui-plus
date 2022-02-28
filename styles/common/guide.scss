@@ -1,0 +1,20 @@
+
+
+.ir-guide-modal{
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vw;
+    width: 100vh;
+    background-color: rgb(0, 0, 0, .6);
+    z-index: 10000;
+}
+
+.lw-guide-tooltip{
+    transition: all .3s ease-in-out;
+    background-color: #ffffff;
+}
+.lw-guide-active{
+    position: relative;
+    z-index: 10001;
+}

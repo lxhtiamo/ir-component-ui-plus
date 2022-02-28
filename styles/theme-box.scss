@@ -1,0 +1,80 @@
+
+@import "./ir-theme-box/variable.scss";
+// 顶部右侧显示
+@import './ir-theme-box/top.scss';
+// 侧边栏菜单显示
+@import './ir-theme-box/sidebar.scss';
+// 默认
+@import './ir-theme-box/tags.scss';
+
+@import './ir-theme-box/main.scss';
+
+//适配
+@import './ir-theme-box/media.scss';
+
+//插入body的dialog
+.commonly-used-edit{
+    .el-dialog{
+        min-width: 750px;
+        width: 50vw;
+        min-height: 422px;
+        height: 50vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .el-dialog__body{
+        padding: 24px;
+        flex: 1;
+        overflow: hidden;
+    }
+    .el-dialog__footer{
+        border-top: 1px solid #e5e8eb;
+    }
+    .el-dialog__header{
+        border-bottom: 1px solid #e5e8eb;
+    }
+}
+//插入body的dialog的内容
+.commonly-used-transfer{
+    height: 100%;
+    header{
+        font-size: 16px;
+        line-height: 22px;
+        color: #333333;
+    }
+    .el-col{
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        &:last-child{
+            padding-left: 24px;
+            border-left: 1px solid #e5e8eb;
+        }
+    }
+    .common-list{
+        padding-left: 0;
+        list-style: none;
+        font-size: 14px;
+        margin-top: 16px;
+        color: #333333;
+        li{
+            line-height: 36px;
+            padding-right: 24px;
+        }
+        i{
+            font-size: 17px;
+            color: #bababa;
+        }
+    }
+    .common-list,
+    .el-tree{
+        height: 100%;
+        overflow: auto;
+        flex: 1;
+    }
+}
+
+.f-right{float: right;}
+.is-pointer{
+    cursor: pointer;
+}

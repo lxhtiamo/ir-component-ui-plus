@@ -1,0 +1,79 @@
+@import "mixins/mixins";
+@import "common/var";
+
+@include b(table) {
+    @include e(wrapper) {
+        width: 100%;
+        font-size: 16px;
+		color: #71787e;
+		box-sizing: border-box;
+		border-top: 1px solid #E6EAEE;
+		border-right: 1px solid #E6EAEE;
+		// border-bottom: 1px solid #E6EAEE;
+        @include e(tr) {
+			// border-top: 1px solid #E6EAEE;
+			// border-left: 1px solid #E6EAEE;
+			// border-right: 1px solid #E6EAEE;
+			// 去除inline-block导致的间距
+			line-height: 0;
+        }
+        @include e(td) {
+			display: inline-block;
+			position: relative;
+			min-height: 48px;
+            // border-bottom: 1px solid #E6EAEE;
+            @include e(cell) {
+				height: 100%;
+				width: 100%;
+				color: #71787E;
+                // box-sizing: border-box;
+                text-overflow: ellipsis;
+                white-space: normal;
+				word-break: break-all;
+				span {
+					// position: absolute;
+					// top: 0;
+					// bottom: 0;
+					// line-height: 23px;
+					cursor: default;
+				}
+				@include e(label) {
+					border: 1px solid #E6EAEE;
+					border-top: unset;
+					box-sizing: border-box;
+					padding: 0 15px;
+					text-align: right;
+					display: inline-block;
+					left: 0;
+					background-color: #f5f7fa;
+				}
+				@include e(value) {
+					border-bottom: 1px solid #E6EAEE;
+					border-top: unset;
+					box-sizing: border-box;
+					right: 0;
+					padding: 0 15px;
+					text-align: left;
+					display: table;
+					float: right;
+					p.clamp-style {
+						font-size: 16px;
+						line-height: 20px;
+						max-height: 40px;
+						display: table-cell;
+						vertical-align: middle;
+						span {
+							position: unset;
+							display: -webkit-box;
+							-webkit-box-orient: vertical;
+							overflow: hidden;
+						}
+					}
+					div, span {
+						max-height: 100%;
+					}
+				}
+            }
+        }
+    }
+}

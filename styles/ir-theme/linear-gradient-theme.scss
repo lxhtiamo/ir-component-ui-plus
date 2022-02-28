@@ -1,0 +1,122 @@
+@import "./variables.scss";
+@import "./theme-mixin.scss";
+/*
+brandColorPrimary  主色
+bodyBgColor   整体body背景色
+
+logoBgColor   logo区域背景色
+logoTextColor   logo区域字体色
+
+headerBgColor   头部背景色
+headerTextColor   头部字体色
+headerTextActiveColor  头部字体激活色
+headerTextHoverColor  头部字体Hover色
+
+menuBgColor  左侧菜单列表背景色
+menuItemBgColor   左侧菜单列表子项背景色
+menuItemBgActiveColor  左侧菜单列表子项激活背景色
+menuItemBgHoverColor   左侧菜单列表子项Hover背景色
+menuTextColor  左侧菜单列表子项字体色
+menuTextActiveColor   左侧菜单列表子项激活字体色
+menuTextHoverColor  左侧菜单列表子项Hover字体色
+menuArrowColor  左侧菜单列表子项箭头色
+menuArrowActiveColor  左侧菜单列表子项激活箭头色
+menuArrowHoverColor  左侧菜单列表子项Hover箭头色
+
+breadcrumbBgColor 面包屑背景色
+breadcrumbTextColor 面包屑字体色
+breadcrumbTextActiveColor 面包屑字体激活色
+breadcrumbTextHoverColor 面包屑字体Hover色
+
+buttonBorderPrimaryColor 
+buttonBorderPrimaryHoverColor
+buttonBorderPlainColor
+buttonBorderPlainHoverColor
+
+buttonTextPrimaryColor
+buttonTextPrimaryHoverColor
+buttonTextPlainColor
+buttonTextPlainHoverColor
+
+buttonBgPrimaryColor
+buttonBgPrimaryHoverColor
+buttonBgPlainColor
+buttonBgPlainHoverColor
+
+$mainContainerBgColor 主要内容区最外层容器含有可配置padding的那层
+$mainContentBgColor 内容容器
+*/
+.irThemeLinearGradient {
+ 
+  $brandColorPrimary:#5393fc;
+  $bodyBgColor:#f1f3f5;
+  $logoBgColor:#5393fc;
+  $logoTextColor:#ffffff;
+
+  $headerBgColor:#5393fc;
+  $headerTextColor:#ffffff;
+  $headerTextActiveColor:#ffffff;
+  $headerTextHoverColor:#ffffff;
+  $headerCollapseIconFilter:invert(0);
+
+  $sidebarContainerBgColor:linear-gradient(180deg,#5393fc 0%, #823df5 100%);
+  $menuBgColor:transparent;
+  $menuBorderColor:none;
+  $menuItemBgColor:transparent;
+  $menuItemBgActiveColor:#8ca8f7;
+  $menuItemBgHoverColor:#8ca8f7;
+  
+  $menuTitleColor: #ffffff;
+  $menuTitleActiveColor:#ffffff;
+  $menuTitleHoverColor:#ffffff;
+  
+  $menuTextColor:#ffffff;
+  $menuTextActiveColor:#ffffff;
+  $menuTextHoverColor:#ffffff;
+  
+  $menuArrowColor:#ffffff;
+  $menuArrowActiveColor:#ffffff;
+  $menuArrowHoverColor:#ffffff;
+  $menuIconFilter:brightness(235);
+  $menuIconActiveFilter:brightness(235);
+  
+  $breadcrumbBgColor:#f1f3f5;
+  $breadcrumbTextColor: #8090a0;
+  $breadcrumbTextActiveColor:#333333;
+  $breadcrumbTextHoverColor:#333333;
+  //修改下列参数将会影响到内容区组件
+  $buttonBorderPrimaryColor:#10568A;
+  $buttonBorderPrimaryHoverColor:#10568A;
+  $buttonBorderPlainColor:#10568A;
+  $buttonBorderPlainHoverColor:#10568A;
+  
+  $buttonTextPrimaryColor:#ffffff;
+  $buttonTextPrimaryHoverColor:#ffffff;
+  $buttonTextPlainColor:#10568A;
+  $buttonTextPlainHoverColor:#ffffff;
+  
+  $buttonBgPrimaryColor:#10568A;
+  $buttonBgPrimaryHoverColor:#2071ad;
+  $buttonBgPlainColor:#ffffff;
+  $buttonBgPlainHoverColor:#10568A;
+
+  $mainContainerBgColor:#f1f3f5;
+  $mainContentBgColor:#f1f3f5;
+
+  $inputBorderPrimaryColor: #10568A;
+  $inputBorderPrimaryHoverColor: #10568A;
+  $inputBorderPrimaryActiveColor: #10568A;
+
+  @include theme-mixin($brandColorPrimary,$bodyBgColor,$logoBgColor,$logoTextColor,
+  $headerBgColor,$headerTextColor,$headerTextActiveColor,$headerTextHoverColor,$headerCollapseIconFilter,
+  $sidebarContainerBgColor,
+  $menuBgColor,$menuBorderColor,$menuItemBgColor,$menuItemBgActiveColor,$menuItemBgHoverColor,
+  $menuTitleColor,$menuTitleActiveColor,$menuTitleHoverColor,
+  $menuTextColor,$menuTextActiveColor,$menuTextHoverColor,
+  $menuArrowColor,$menuArrowActiveColor,$menuArrowHoverColor,$menuIconFilter,$menuIconActiveFilter,
+  $breadcrumbBgColor,$breadcrumbTextColor,$breadcrumbTextActiveColor,$breadcrumbTextHoverColor,
+  $buttonBorderPrimaryColor,$buttonBorderPrimaryHoverColor,$buttonBorderPlainColor,$buttonBorderPlainHoverColor,
+  $buttonTextPrimaryColor,$buttonTextPrimaryHoverColor,$buttonTextPlainColor,$buttonTextPlainHoverColor,
+  $buttonBgPrimaryColor,$buttonBgPrimaryHoverColor,$buttonBgPlainColor,$buttonBgPlainHoverColor,
+  $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderPrimaryHoverColor,$inputBorderPrimaryActiveColor);
+}

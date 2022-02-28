@@ -1,0 +1,6 @@
+@import "mixins/mixins";
+@import "common/var";
+@import "ir-theme-horizontal/main-horizontal";
+
+@include b(theme-horizontal) {
+}

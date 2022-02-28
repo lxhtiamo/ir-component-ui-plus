@@ -1,0 +1,143 @@
+.ir-sidebar-horizontal {
+  height: 100%;
+  position: relative;
+  background-color: #002140;
+  transition: width .6s;
+  box-sizing: border-box;
+
+  .ir-menu-sidebar-container {
+
+    .el-menu-item,
+    .el-submenu__title {
+      font-size: 14px;
+      height: 52px;
+      line-height: 52px;
+    }
+
+    .el-menu-item {
+      color: rgba(255, 255, 255, 0.7);
+
+      > span {
+        padding-left: 12px;
+      }
+
+      &:hover {
+        color: #fff;
+        background: none;
+
+        span,
+        i {
+          color: #fff;
+        }
+      }
+
+      &.is-active {
+        background-color: $mainColor;
+
+        span,
+        i {
+          color: #fff;
+        }
+
+      }
+    }
+
+    .el-submenu__title {
+      color: rgba(255, 255, 255, 0.7);
+
+      > span {
+        padding-left: 12px;
+      }
+
+      &:hover {
+        i,
+        span {
+          color: #fff;
+        }
+
+        background-color: transparent;
+      }
+    }
+
+    .el-submenu .el-menu-item {
+      height: 44px;
+      line-height: 44px;
+
+      &.is-active {
+        background-color: #097ce3;
+
+        span,
+        i {
+          color: #fff
+        }
+      }
+
+      &:hover {
+        span,
+        i {
+          color: #fff;
+        }
+      }
+    }
+
+    .menu-wrapper {
+      > img {
+        width: 18px;
+        height: 18px;
+        margin-left: -2px;
+        margin-right: 6px;
+
+      }
+
+      > li {
+        display: inline-block;
+
+        .el-submenu__icon-arrow {
+          position: static;
+          vertical-align: middle;
+          margin-left: 8px;
+          margin-top: -3px;
+        }
+      }
+    }
+
+    .el-menu--popup {
+      background: #fff;
+    }
+
+    img.icon {
+      display: inline-block;
+    }
+
+    img.icon_sel {
+      display: none;
+    }
+
+    .el-menu-item.is-active, .el-menu-item:hover, .el-submenu.is-opened, .el-submenu > .el-submenu__title:hover {
+      img.icon {
+        display: none;
+      }
+
+      img.icon_sel {
+        display: inline-block;
+      }
+    }
+
+    .el-scrollbar__bar {
+      position: relative;
+    }
+  }
+
+  .fade-leave-active {
+    transition: opacity 0.2s;
+  }
+
+  .fade-enter-active {
+    transition: opacity 2.5s;
+  }
+
+  .fade-enter,
+  .fade-leave-to {
+    opacity: 0;
+  }
+}

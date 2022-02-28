@@ -1,0 +1,177 @@
+
+
+
+.ir-theme-box {
+	width: 100%;
+    height: 100%;
+    min-height: 100vh;
+	background-color: #f0f2f5;
+	background-size: 100%;
+    background-repeat: no-repeat;
+    .ir-layout {
+        width: 100%;
+        height: calc(100% - #{$ir-top-height});
+        width: calc(100% - #{$ir-left-width});
+        min-width: calc(100% - 260px);
+        max-width: calc(100% - 212px);
+        position: relative;
+        z-index: 4;
+    }
+    .itb-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: $ir-left-width;
+        height: 100%;
+        min-width: 212px;
+        max-width: 260px;
+        overflow: hidden;
+        z-index: 1999;
+    }
+    .ir-main-div {
+        position: initial;
+        // padding: $layout-tb-offset $layout-rl-offset;
+        box-sizing: border-box;
+        // overflow: hidden;
+        margin-left: 0;
+        height: calc(100% - 48px);
+    }
+    .itb-header {
+        width: calc(100% - #{$ir-left-width});
+        min-width: calc(100% - 260px);
+        max-width: calc(100% - 212px);
+        position: relative;
+        right: 0;
+        top: 0;
+        background-color: #fff;
+        box-sizing: border-box;
+    }
+    .ir-place-header{
+        width: 100%;
+        height: 52px;
+    }
+    .irb-main-top {
+        box-sizing: border-box;
+        overflow: hidden;
+        padding: 0 $layout-rl-offset;
+        height: 48px;
+        line-height: 48px;
+        background-color: #fff;
+    }
+    .ir--collapse {
+        .ir-left,
+        .ir-logo {
+            width: $ir-left-col-width;
+        }
+        .ir-header {
+            width: calc(100% - #{$ir-left-col-width});
+            margin-left: $ir-left-col-width;
+        }
+        .ir-logo_subtitle {
+            display: none;
+        }
+    }
+}
+
+
+
+@media screen and (max-width: 992px) {
+    .ir-theme-box {
+        $width: 260px;
+        // ele的自适应
+        .el-dialog,
+        .el-message-box {
+            width: 98% !important;
+        }
+        //登录页面
+        .login-left {
+            display: none !important;
+        }
+        .login-logo {
+            padding-top: 30px !important;
+            margin-left: -30px;
+        }
+        .login-border {
+            margin: 0 auto;
+            float: none !important;
+            width: 86% !important;
+        }
+        .login-main {
+            width: 100% !important;
+        }
+        //主框架
+        .ir-tags {
+            display: none;
+        }
+        .ir-left,
+        .ir-blank,
+        .ir-logo {
+            left: -$width;
+        }
+        .ir-logo{
+            z-index: 1;
+        }
+        .ir-main, .irb-main-top {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+        .ir-header {
+            width: 100% !important;
+            //margin-bottom: 15px;
+            padding-left: 0;
+            margin-left: 0 !important;
+        }
+        .top-bar__item {
+            display: none;
+        }
+        .itb-top {
+            .top-menu {
+                .el-menu-item {
+                    padding: 0 2px;
+                }
+            }
+        }
+    
+        i.ir-breadcrumb_collapse {
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAAABHNCSVQICAgIfAhkiAAAAJVJREFUKJG1kiEKAlEURc+DAYNNF2GyuwK7G7DMVtyDxWxSGLAaNOmANrELLsFkOaYBMf356un3vvsuF3VpPscCuAN78qgzdb9EPSX+u1F76kLtNvoC2AKPhFsrIIASGKvTiNi1Tdv/SDX7xuCiDlDXiR1UbwZztdN0cCNtB2fgCUwiomoV/a+EegBGmfo61BIYZhpcX4mG6MTtY1s6AAAAAElFTkSuQmCC');
+        }
+    
+        .ir--collapse {
+            .ir-left,
+            .ir-logo {
+                width: $ir-left-width;
+                left: 0;
+                z-index: 1052;
+            }
+            .ir-logo{
+                z-index: 1;
+            }
+            .ir-main, .irb-main-top {
+                width: 100%;
+                margin: 0;
+            }
+            .ir-header {
+                padding: 0;
+                transform: translate3d($ir-left-width, 0, 0);
+                margin: 0;
+            }
+            .ir-shade {
+                display: block;
+            }
+            i.ir-breadcrumb_collapse--right {
+                background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAAABHNCSVQICAgIfAhkiAAAAJhJREFUKJG1kzEOAVEURc9PfiEKCaUNSGxAazViBTZhARRatU50YooJEp01WMMkiqMwGo0/H6e/5928vBfUIzAijyICB6DKFJwzc/9A7agrtatuTeMU6/AYWAN9YAYUQDth7gZ1/mbtNa0+UK/ZglrSUpcvgbpI3EEZAUIIFTBVd8AduPG8j09cGrf9OeHLXyiDOgGGmYL9AwoZsTmsYgl/AAAAAElFTkSuQmCC');
+            }
+        }
+    }
+	
+}
+
+@media screen and (max-width: 1366px){
+    .irb-main-top{
+        position: absolute;
+        top: -50px;
+    }
+    .ir-theme-box .ir-main-div{
+        height: 100%;
+    }
+}

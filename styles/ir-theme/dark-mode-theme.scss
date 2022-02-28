@@ -1,0 +1,201 @@
+/**	
+	藏青色主题样式  
+
+**/
+@import "./variables.scss";
+@import "./theme-mixin.scss";
+.irThemeDarkMode {
+	// 颜色变量
+
+	$brandColorPrimary:#409eff;
+	$bodyBgColor:#f1f3f5;
+	$logoBgColor:#36384a;
+	$logoTextColor:#ffffff ;
+
+	$headerBgColor:#f9fbfb;
+	$headerTextColor:#333333;
+	$headerTextActiveColor:#333333;
+	$headerTextHoverColor:#333333;
+	$headerCollapseIconFilter:invert(1);
+
+	$sidebarContainerBgColor:#36384a;
+	$menuBgColor:transparent;
+	$menuBorderColor:none;
+	$menuItemBgColor:transparent ;
+	$menuItemBgActiveColor:linear-gradient(270deg, 
+	#35304e 0%, 
+	#3bc38f 100%);
+	$menuItemBgHoverColor:linear-gradient(270deg, 
+	#35304e 0%, 
+	#3bc38f 100%);
+
+	$menuTitleColor: #ffffffb3;
+	$menuTitleActiveColor:#ffffffb3;
+	$menuTitleHoverColor:#ffffff;
+
+	$menuTextColor:#ffffffb3;
+	$menuTextActiveColor:#ffffff;
+	$menuTextHoverColor:#ffffff;
+
+	$menuArrowColor:#ffffff;
+	$menuArrowActiveColor:#ffffff;
+	$menuArrowHoverColor:#ffffff;
+	$menuIconFilter:brightness(1);
+	$menuIconActiveFilter:brightness(1);
+
+	$breadcrumbBgColor:#f9fbfb;
+	$breadcrumbTextColor: #8090a0;
+	$breadcrumbTextActiveColor:#333333;
+	$breadcrumbTextHoverColor:#333333;
+
+	$buttonBorderPrimaryColor:#10568A;
+	$buttonBorderPrimaryHoverColor:#10568A;
+	$buttonBorderPlainColor:#10568A;
+	$buttonBorderPlainHoverColor:#10568A;
+	
+	$buttonTextPrimaryColor:#ffffff;
+	$buttonTextPrimaryHoverColor:#ffffff;
+	$buttonTextPlainColor:#10568A;
+	$buttonTextPlainHoverColor:#ffffff;
+  
+	$buttonBgPrimaryColor:#10568A;
+	$buttonBgPrimaryHoverColor:#2071ad;
+	$buttonBgPlainColor:#ffffff;
+	$buttonBgPlainHoverColor:#10568A;
+
+	$mainContainerBgColor:#f9fbfb;
+	$mainContentBgColor:#f9fbfb;
+
+	$inputBorderPrimaryColor: #10568A;
+	$inputBorderPrimaryHoverColor: #10568A;
+	$inputBorderPrimaryActiveColor: #10568A;
+
+
+
+	div.ir-header {
+		// 隐藏收缩按钮
+		.ir-breadcrumb {
+			display: none;
+		}
+		.top-header-breadcrumb {
+			display: block;
+			.el-breadcrumb__inner {
+        a{
+            color: $breadcrumbTextColor;//neutralColorTextSecondary
+        }
+      }
+      .el-breadcrumb__item{
+        .el-breadcrumb__separator{
+            color: $breadcrumbTextColor;//neutralColorTextSecondary
+        }
+      }
+      .el-breadcrumb__item:last-child {
+         .el-breadcrumb__inner {
+           a{
+            color: $breadcrumbTextActiveColor;//neutralColorTextNormal
+            &:hover{
+              color: $breadcrumbTextHoverColor;
+            }
+           }
+         }
+      }
+		}
+		.el-breadcrumb {
+			height: 52px;
+			line-height: 52px;
+			.el-breadcrumb__inner a,
+			.el-breadcrumb__inner.is-link {
+				color: #999999;
+				cursor: pointer;
+				font-size: 14px;
+				font-weight: normal;
+			}
+			.el-breadcrumb__item:last-child .el-breadcrumb__inner,
+			.el-breadcrumb__item:last-child .el-breadcrumb__inner a,
+			.el-breadcrumb__item:last-child .el-breadcrumb__inner a:hover,
+			.el-breadcrumb__item:last-child .el-breadcrumb__inner:hover {
+				font-size: 14px;
+				font-weight: normal;
+				color: #333333;
+				cursor: default;
+			}
+		}
+	}
+	// 菜单选中，悬浮时高亮样式变化
+	div.ir-layout {
+		.ir-main-header {
+			.header-before {
+				// width: 2px;
+				// height: 18px;
+				font-size: 14px;
+				cursor: default;
+				height: 48px;
+				line-height: 48px;
+				display: flex;
+				align-items: center;
+			}
+			.header-before-img {
+				margin-right: 16px;
+				width: 2px;
+				height: 18px;
+				background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAASCAYAAABxYA+/AAAAAXNSR0IArs4c6QAAAEBJREFUCB1jNN5V/YDhP2MBEwMDgzwD4/96lv9//gPZDAYsDL9BNAMDgvH/N1gKSYT6av6A7bwIdA/jQ8b//xsA9YMgqTPEyAYAAAAASUVORK5CYII=');
+			}
+			.header-bread-title {
+				font-size: 16px;
+			}
+			.el-breadcrumb {
+				display: none;
+			}
+		}
+		.el-scrollbar__wrap {
+			overflow: unset;
+			overflow-y: auto;
+		}
+		.ir-main-div {
+			border-radius: 8px;
+			overflow: hidden;
+		}
+		.ir-sidebar {
+			padding-top: 60px;
+			.el-menu-item {
+				box-sizing: border-box;
+			}
+			.el-menu-item,.el-submenu__title {
+				height: 32px;
+				line-height: 32px;
+				margin: 0 16px 20px;
+			}
+			.el-menu-item.is-active {
+				border-radius: 4px;
+				&:hover {
+					border-radius: 4px;
+				}
+			}
+			.el-menu-item:hover {
+				border-radius: 4px;
+			}
+			.el-submenu .el-menu-item {
+				height: 32px;
+				line-height: 32px;
+			}
+			.el-menu--collapse {
+				.el-menu-item, .el-submenu__title {
+					margin: 0 0 20px 0;
+				}
+			}
+		}
+	}
+	  
+	@include theme-mixin($brandColorPrimary,$bodyBgColor,$logoBgColor,$logoTextColor,
+	$headerBgColor,$headerTextColor,$headerTextActiveColor,$headerTextHoverColor,$headerCollapseIconFilter,
+	$sidebarContainerBgColor,
+	$menuBgColor,$menuBorderColor,$menuItemBgColor,$menuItemBgActiveColor,$menuItemBgHoverColor,
+	$menuTitleColor,$menuTitleActiveColor,$menuTitleHoverColor,
+	$menuTextColor,$menuTextActiveColor,$menuTextHoverColor,
+	$menuArrowColor,$menuArrowActiveColor,$menuArrowHoverColor,$menuIconFilter,$menuIconActiveFilter,
+	$breadcrumbBgColor,$breadcrumbTextColor,$breadcrumbTextActiveColor,$breadcrumbTextHoverColor,
+	$buttonBorderPrimaryColor,$buttonBorderPrimaryHoverColor,$buttonBorderPlainColor,$buttonBorderPlainHoverColor,
+	$buttonTextPrimaryColor,$buttonTextPrimaryHoverColor,$buttonTextPlainColor,$buttonTextPlainHoverColor,
+	$buttonBgPrimaryColor,$buttonBgPrimaryHoverColor,$buttonBgPlainColor,$buttonBgPlainHoverColor,
+	$mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderPrimaryHoverColor,$inputBorderPrimaryActiveColor);
+}

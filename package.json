@@ -1,0 +1,51 @@
+{
+  "name": "ir-component-ui-plus",
+  "version": "0.1.0",
+  "description": "A Component Library for Vue3.0.js.",
+  "main": "lib/ir-component-ui-plus.umd.js",
+  "author": "林",
+  "private": true,
+  "files": [
+    "lib",
+    "src",
+    "packages",
+    "examples",
+    "types",
+    "dist"
+  ],
+  "keywords": [
+    "vue3.0",
+    "components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:ElemeFE/element.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint",
+    "lib": "vue-cli-service build --target lib --name ir-component-ui-plus --dest lib src/index.js"
+  },
+  "dependencies": {
+    "core-js": "^3.6.5",
+    "element-plus": "^2.0.3",
+    "vue": "^3.0.0",
+    "vue-router": "^4.0.0-0",
+    "vuex": "^4.0.0-0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~4.5.15",
+    "@vue/cli-plugin-eslint": "~4.5.15",
+    "@vue/cli-plugin-router": "~4.5.15",
+    "@vue/cli-plugin-vuex": "~4.5.15",
+    "@vue/cli-service": "~4.5.15",
+    "@vue/compiler-sfc": "^3.0.0",
+    "babel-eslint": "^10.1.0",
+    "eslint": "^6.7.2",
+    "eslint-plugin-vue": "^7.0.0",
+    "node-sass": "^4.12.0",
+    "sass-loader": "^8.0.2"
+  }
+}

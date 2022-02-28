@@ -1,0 +1,81 @@
+/**	
+	藏青色主题样式  
+
+**/
+@import "./variables.scss";
+@import "./theme-mixin.scss";
+.irThemeNavyBlue {
+	// 颜色变量
+
+	$brandColorPrimary:#409eff;
+	$bodyBgColor:#f1f3f5;
+	$logoBgColor:#002140;
+	$logoTextColor:#ffffff ;
+
+	$headerBgColor:#ffffff;
+	$headerTextColor:#333333;
+	$headerTextActiveColor:#333333;
+	$headerTextHoverColor:#333333;
+	$headerCollapseIconFilter:invert(1);
+
+	$sidebarContainerBgColor:#002140;
+	$menuBgColor:transparent;
+	$menuBorderColor:none;
+	$menuItemBgColor:transparent ;
+	$menuItemBgActiveColor:#3a9fff;
+	$menuItemBgHoverColor:#3a9fff;
+
+	$menuTitleColor: #ffffff;
+	$menuTitleActiveColor:#ffffff;
+	$menuTitleHoverColor:#ffffff;
+
+	$menuTextColor:#ffffff;
+	$menuTextActiveColor:#ffffff;
+	$menuTextHoverColor:#ffffff;
+
+	$menuArrowColor:#ffffff;
+	$menuArrowActiveColor:#ffffff;
+	$menuArrowHoverColor:#ffffff;
+	$menuIconFilter:brightness(235);
+	$menuIconActiveFilter:brightness(235);
+
+	$breadcrumbBgColor:#ffffff;
+	$breadcrumbTextColor: #8090a0;
+	$breadcrumbTextActiveColor:#333333;
+	$breadcrumbTextHoverColor:#333333;
+
+	$buttonBorderPrimaryColor:#10568A;
+	$buttonBorderPrimaryHoverColor:#10568A;
+	$buttonBorderPlainColor:#10568A;
+	$buttonBorderPlainHoverColor:#10568A;
+	
+	$buttonTextPrimaryColor:#ffffff;
+	$buttonTextPrimaryHoverColor:#ffffff;
+	$buttonTextPlainColor:#10568A;
+	$buttonTextPlainHoverColor:#ffffff;
+  
+	$buttonBgPrimaryColor:#10568A;
+	$buttonBgPrimaryHoverColor:#2071ad;
+	$buttonBgPlainColor:#ffffff;
+	$buttonBgPlainHoverColor:#10568A;
+
+	$mainContainerBgColor:#f1f3f5;
+	$mainContentBgColor:#f1f3f5;
+
+	$inputBorderPrimaryColor: #10568A;
+	$inputBorderPrimaryHoverColor: #10568A;
+	$inputBorderPrimaryActiveColor: #10568A;
+	  
+	@include theme-mixin($brandColorPrimary,$bodyBgColor,$logoBgColor,$logoTextColor,
+	$headerBgColor,$headerTextColor,$headerTextActiveColor,$headerTextHoverColor,$headerCollapseIconFilter,
+	$sidebarContainerBgColor,
+	$menuBgColor,$menuBorderColor,$menuItemBgColor,$menuItemBgActiveColor,$menuItemBgHoverColor,
+	$menuTitleColor,$menuTitleActiveColor,$menuTitleHoverColor,
+	$menuTextColor,$menuTextActiveColor,$menuTextHoverColor,
+	$menuArrowColor,$menuArrowActiveColor,$menuArrowHoverColor,$menuIconFilter,$menuIconActiveFilter,
+	$breadcrumbBgColor,$breadcrumbTextColor,$breadcrumbTextActiveColor,$breadcrumbTextHoverColor,
+	$buttonBorderPrimaryColor,$buttonBorderPrimaryHoverColor,$buttonBorderPlainColor,$buttonBorderPlainHoverColor,
+	$buttonTextPrimaryColor,$buttonTextPrimaryHoverColor,$buttonTextPlainColor,$buttonTextPlainHoverColor,
+	$buttonBgPrimaryColor,$buttonBgPrimaryHoverColor,$buttonBgPlainColor,$buttonBgPlainHoverColor,
+	$mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderPrimaryHoverColor,$inputBorderPrimaryActiveColor);
+}

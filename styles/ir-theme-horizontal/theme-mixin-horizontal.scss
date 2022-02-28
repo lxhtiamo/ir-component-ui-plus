@@ -1,0 +1,455 @@
+/*
+mixin参数列表
+brandColorPrimary  主色
+bodyBgColor   整体body背景色
+
+logoBgColor   logo区域背景色
+logoTextColor   logo区域字体色
+
+headerBgColor   头部背景色
+headerTextColor   头部字体色
+headerTextActiveColor  头部字体激活色
+headerTextHoverColor  头部字体Hover色
+
+menuBgColor  左侧菜单列表背景色
+menuItemBgColor   左侧菜单列表子项背景色
+menuItemBgActiveColor  左侧菜单列表子项激活背景色
+menuItemBgHoverColor   左侧菜单列表子项Hover背景色
+menuTextColor  左侧菜单列表子项字体色
+menuTextActiveColor   左侧菜单列表子项激活字体色
+menuTextHoverColor  左侧菜单列表子项Hover字体色
+menuArrowColor  左侧菜单列表子项箭头色
+menuArrowActiveColor  左侧菜单列表子项激活箭头色
+menuArrowHoverColor  左侧菜单列表子项Hover箭头色
+
+breadcrumbBgColor 面包屑背景色
+breadcrumbTextColor 面包屑字体色
+breadcrumbTextActiveColor 面包屑字体激活色
+breadcrumbTextHoverColor 面包屑字体Hover色
+
+buttonBorderPrimaryColor 
+buttonBorderPrimaryHoverColor
+buttonBorderPlainColor
+buttonBorderPlainHoverColor
+
+buttonTextPrimaryColor
+buttonTextPrimaryHoverColor
+buttonTextPlainColor
+buttonTextPlainHoverColor
+
+buttonBgPrimaryColor
+buttonBgPrimaryHoverColor
+buttonBgPlainColor
+buttonBgPlainHoverColor
+
+$mainContainerBgColor 主要内容区最外层容器含有可配置padding的那层
+$mainContentBgColor 内容容器
+*/
+@mixin theme-mixin-horizontal($brandColorPrimary,$bodyBgColor,$logoBgColor,$logoTextColor,
+$headerBgColor,$headerTextColor,$headerTextActiveColor,$headerTextHoverColor,$headerCollapseIconFilter,
+$sidebarContainerBgColor,
+$menuBgColor,$menuBorderColor,$menuItemBgColor,$menuItemBgActiveColor,$menuItemBgHoverColor,
+$menuTitleColor,$menuTitleActiveColor,$menuTitleHoverColor,
+$menuTextColor,$menuTextActiveColor,$menuTextHoverColor,
+$menuArrowColor,$menuArrowActiveColor,$menuArrowHoverColor,$menuIconFilter,$menuIconActiveFilter,
+$breadcrumbBgColor,$breadcrumbTextColor,$breadcrumbTextActiveColor,$breadcrumbTextHoverColor,
+$buttonBorderPrimaryColor,$buttonBorderPrimaryHoverColor,$buttonBorderPlainColor,$buttonBorderPlainHoverColor,
+$buttonTextPrimaryColor,$buttonTextPrimaryHoverColor,$buttonTextPlainColor,$buttonTextPlainHoverColor,
+$buttonBgPrimaryColor,$buttonBgPrimaryHoverColor,$buttonBgPlainColor,$buttonBgPlainHoverColor,
+$mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderPrimaryHoverColor,$inputBorderPrimaryActiveColor) {
+  /*主体Body*/
+  &.ir-theme-horizontal{
+    background: $bodyBgColor;//brandColorPlaceholder
+    .ir-main-div{
+      height: 100%;
+      background: $mainContentBgColor;
+      .el-table{
+        position: relative;
+        z-index: 0;
+      }
+    }
+  }
+  /*header区*/
+  div.ir-header-horizontal {
+    background: $headerBgColor;//brandColorPrimary
+    &.ir-theme-horizontal__hide{
+      display: none;
+    }
+    .ir-horizontal-top {
+      .top-bar__left{
+        .ir-breadcrumb{
+          .ir-breadcrumb_collapse{
+            filter:$headerCollapseIconFilter
+          }
+          .ir-breadcrumb_collapse{
+            filter:$headerCollapseIconFilter
+          }
+        }
+      }
+      .setting{
+        &>.el-icon-more.setting__icon{
+          color: $headerTextColor;
+          &:hover{
+            color: $headerTextHoverColor;
+          }
+        }
+      }
+      .theme-setting-wrap{
+        .el-radio-group{
+          white-space: normal;
+          .el-radio{
+            margin-bottom: 5px;
+          }
+        }
+      }
+      .el-dropdown {
+          .el-dropdown-link,.el-dropdown-selfdefine{
+              color: $headerTextColor;//neutralColorBaseWhite
+          }
+          .el-dropdown-link,.el-dropdown-selfdefine:hover{
+              color: $headerTextHoverColor;
+          }
+      }
+    }
+  }
+
+
+  /*logo区*/
+  div.ir-logo-horizontal {
+    // background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAWCAYAAADeiIy1AAAABHNCSVQICAgIfAhkiAAAAzpJREFUSImtlW1olWUYx3/XzjkmUqbgBCHMWJEg6dhsMGxREL18UCH7EIHponyhoDARiYwsy63MXkEptLE+GKOX9aEXKJBC0uVsW0QLtGK1jpXYNO1s93M/z/n35Zxx7+yc0wm64Hy4/s/1v37Xxf2c+4EaQ1KXpsbfkubX6q8V0qLy8fr/DRqsAEokLSnWnbv5vjWVetTVAGkHlgXSeIn/NYDsirULJ5L40O9t68rCqoIkXQZ0lsj3AINB3ihppife6xKfmchHL/Q3b8j8JxDwJFAf5J+ZWS+wKdC2n2y9a5mL/RoXe1zsr7w8/eeDpY3SVbZpAB4OJF8EmFmfpB5gMTt3vuHi+MTU6fV5zSBgP5AK8r1m9sOJpjtWyv74BHgEuKL/g+PthhqLRQZvNQ98NFATSNIq4JZAOg08dbjxpjnjPu4WczvNrKO/eeV5F0cfBnWONNvL9Zx2RpIywKsl8qNmlstH7HaJnxMlfscXV7fVn89deMIlvt4lnsKv44aBT7PlQOU22gosDPIjZnbo42vblrrYbyxosybq7E1L/K1BXZb87N2S7jSz90qbWsk2C4BTwKyClADXmdnw+w0tx4Hl5aYtNFq3+lTfYeAksMnMuqpttCeAAOwzs+G3FzW1uziuCAEG7h75ulvQC1wCPCepx8xy0zaS1AL0BeYzQMPB+sWkZmZ+BJtXiSJZ6/rRIQO+DOROM5t8MeoKEANKL8jHzOxCnLZnXRLPCw78XZf4pJhHiX+n/ddvjgHfA2OBf4ukybMuvnUPMPU+GwIOvDT/qqUu8ZsL/3hc7M9gf93rkujlQu4j3FYAMxsDdgQ9MsArk6DCfdZRss0GM5OPkwMu8ani9BP5aNvGbDYXz4ged4n/Lcr7Fx86/dNI4NsPfBfkqyXdWNxoFzA3eHjQzL7aNXvBWhf75cE2g9vO/tIFsGV0dDyK/fqLuvhMOJ2ZJcDmkqH3SUqZpG+BJcGDIeDcz8f6Ls2dHUsDGNLIkaP339bx9JQ7TdLzwPVMj1ZgRpDfjqRVFT5qYfSUaYak1hq8w5JSRcPRKoWRpEXlQAVv77+AVoTFTVUK91SCFLzXSIoreLuLdf8AZ/KNM6CbxTsAAAAASUVORK5CYII=")
+    //   no-repeat 10px center;
+    background: $logoBgColor;//brandColorPrimary
+    border-bottom: 0px;
+    box-shadow: none;
+    font-size: 0;
+    &>span{
+      display: inline-block;
+      width: calc(100% - 52px);
+      height: 52px;
+      vertical-align:top;
+    }
+    &_img {
+      display: inline-block;
+      width: 52px;
+      height: 52px;
+      vertical-align:top;
+      text-align: center;
+      line-height: 52px;
+      &>img{
+        vertical-align: middle;
+      }
+    }
+  }
+
+  /*菜单区*/
+  div.ir-sidebar-horizontal {
+    background: $sidebarContainerBgColor;//neutralColorBaseWhite
+    .ir-menu-sidebar-container{
+        background: $sidebarContainerBgColor;//brandColorPlaceholder
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        .el-menu{
+            border-right:$menuBorderColor;
+            background: $menuBgColor;//brandColorPlaceholder
+            .el-menu-item {
+                color: $menuTextColor;//neutralColorTextSecondary
+                background: $menuItemBgColor;
+                display: inline-block;
+                .icon,.icon_sel{
+                  filter: $menuIconFilter;
+                }
+            }
+            .el-menu-item.is-active /*.el-submenu.is-opened*/{
+                background: $menuItemBgActiveColor;//neutralColorBgSecondary
+                .icon,.icon_sel{
+                  filter: $menuIconActiveFilter;
+                }
+                span {
+                    color: $menuTextActiveColor;//brandColorPrimary
+                }
+
+                // .el-submenu__title > span {
+                //     color: $menuTitleActiveColor;//brandColorPrimary
+                // }
+                .el-submenu__title{
+                  .icon,.icon_sel{
+                    filter: $menuIconActiveFilter;
+                  }
+                  & > span {
+                    color: $menuTitleActiveColor;//brandColorPrimary
+                  }
+                }
+
+            }
+            .el-menu-item:hover {
+                color: $menuTextHoverColor;//brandColorPrimary
+                background:$menuItemBgHoverColor;
+                span {
+                    color: $menuTextHoverColor;//brandColorPrimary
+                }
+                .icon,.icon_sel{
+                  filter: $menuIconActiveFilter;
+                }
+            }
+
+
+
+            li.el-submenu {
+                .el-submenu__title {
+                    color: $menuTitleColor;//neutralColorTextNormal
+                    i{
+                        color: $menuArrowColor;//neutralColorTextSecondary
+                    }
+                    .icon,.icon_sel{
+                      filter: $menuIconFilter;
+                    }
+                }
+                .el-submenu__title:hover {
+                    span {
+                        color: $menuTitleHoverColor;//brandColorPrimary
+                    }
+                    i {
+                        color: $menuArrowHoverColor;//brandColorPrimary
+                    }
+                    .icon,.icon_sel{
+                      filter: $menuIconActiveFilter;
+                    }
+                }
+
+                .el-menu {
+                    background: $menuBgColor;//brandColorPrimary
+                    .el-menu-item.is-active {
+                        background: $menuItemBgActiveColor;//neutralColorBgSecondary
+                        .icon,.icon_sel{
+                          filter: $menuIconActiveFilter;
+                        }
+                    }
+
+                    .el-menu-item.is-active,
+                    .el-submenu.is-opened {
+                        > .el-submenu__title {
+                            span{
+                                color: $menuTitleActiveColor;//brandColorPrimary
+                            }
+                            i{
+                                color: $menuArrowActiveColor;//brandColorPrimary
+                            }
+                            .icon,.icon_sel{
+                              filter: $menuIconActiveFilter;
+                            }
+                        }
+                    }
+
+                    .el-menu-item:hover {
+                        span {
+                            color: $menuTextHoverColor;//brandColorPrimary
+                        }
+                        .icon,.icon_sel{
+                          filter: $menuIconActiveFilter;
+                        }
+                    }
+                    .el-menu-item.is-active {
+                        span {
+                            color: $menuTextActiveColor;//brandColorPrimary
+                        }
+                        .icon,.icon_sel{
+                          filter: $menuIconActiveFilter;
+                        }
+                    }
+                }
+            }
+            .el-submenu.is-opened {
+                > .el-submenu__title  {
+                    span{
+                        color: $menuTitleActiveColor; //brandColorPrimary
+                    }
+                    i{
+                        color: $menuArrowActiveColor;//brandColorPrimary
+                    }
+                    .icon,.icon_sel{
+                      filter: $menuIconActiveFilter;
+                    }
+                }
+            }
+        }
+
+    }
+  }
+
+
+  /*面包屑*/
+  .ir-main-header {
+    &.ir-theme-horizontal__hide{
+      display: none;
+    }
+    background: $breadcrumbBgColor;//neutralColorBgPlaceholder
+      .el-breadcrumb__inner {
+        a{
+            color: $breadcrumbTextColor;//neutralColorTextSecondary
+        }
+      }
+      .el-breadcrumb__item{
+        .el-breadcrumb__separator{
+            color: $breadcrumbTextColor;//neutralColorTextSecondary
+        }
+      }
+      .el-breadcrumb__item:last-child {
+         .el-breadcrumb__inner {
+           a{
+            color: $breadcrumbTextActiveColor;//neutralColorTextNormal
+            &:hover{
+              color: $breadcrumbTextHoverColor;
+            }
+           }
+         }
+      }
+  }
+  
+
+
+  /**/
+  .ir-layout{
+    &.ir-theme-horizontal__hide{
+      height: 100%;
+    }
+    .ir-main{
+      &.ir-theme-horizontal__hide{
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      background: $mainContainerBgColor;
+
+    }
+  }
+
+
+
+
+
+
+
+
+
+  i.ir-breadcrumb_collapse {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAAABHNCSVQICAgIfAhkiAAAAJhJREFUKJG1kzEOAVEURc9PfiEKCaUNSGxAazViBTZhARRatU50YooJEp01WMMkiqMwGo0/H6e/5928vBfUIzAijyICB6DKFJwzc/9A7agrtatuTeMU6/AYWAN9YAYUQDth7gZ1/mbtNa0+UK/ZglrSUpcvgbpI3EEZAUIIFTBVd8AduPG8j09cGrf9OeHLXyiDOgGGmYL9AwoZsTmsYgl/AAAAAElFTkSuQmCC");
+  }
+
+  i.ir-breadcrumb_collapse--right {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAAABHNCSVQICAgIfAhkiAAAAJVJREFUKJG1kiEKAlEURc+DAYNNF2GyuwK7G7DMVtyDxWxSGLAaNOmANrELLsFkOaYBMf356un3vvsuF3VpPscCuAN78qgzdb9EPSX+u1F76kLtNvoC2AKPhFsrIIASGKvTiNi1Tdv/SDX7xuCiDlDXiR1UbwZztdN0cCNtB2fgCUwiomoV/a+EegBGmfo61BIYZhpcX4mG6MTtY1s6AAAAAElFTkSuQmCC");
+  }
+
+  /*按钮*/
+  /*
+  .el-button,
+  .el-button.is-plain {
+    background: $buttonBgPlainColor;
+    border-color: $buttonBorderPlainColor;//brandColorPrimary
+    color: $buttonTextPlainColor;//brandColorPrimary
+    &:hover,
+    &:focus {
+      background: $buttonBgPlainHoverColor;//neutralColorBgSecondary
+      border-color: $buttonBorderPlainHoverColor;//brandColorPrimary
+      color: $buttonTextPlainHoverColor;//brandColorPrimary
+    }
+    &--text {
+      color: $buttonTextPlainColor;//brandColorNormal
+    }
+  }
+
+  .el-button--primary {
+    background-color: $buttonBgPrimaryColor;//brandColorPrimary
+    border-color: $buttonBorderPrimaryColor;//brandColorPrimary
+    color: $buttonTextPrimaryColor;//neutralColorBaseWhite
+
+    &:hover,
+    &:focus {
+      background-color: $buttonBgPrimaryHoverColor;//brandColorSecondary
+      border-color: $buttonBorderPrimaryHoverColor;//brandColorPrimary
+      color: $buttonTextPrimaryHoverColor;//neutralColorBaseWhite
+    }
+  }
+*/
+  /*输入框*/
+  /*
+  div .el-input__inner {
+    // border-color: #10568A;
+    &:focus,
+    &:hover,
+    .el-select:hover &,
+    .el-cascader:hover & {
+      border-color: $inputBorderPrimaryHoverColor;//brandColorPrimary
+    }
+  }
+  .el-select .el-input.is-focus .el-input__inner {
+    border-color: $inputBorderPrimaryColor;//brandColorPrimary
+  }
+  .searchClass:hover {
+    border-color: $inputBorderPrimaryHoverColor;//brandColorPrimary
+  }
+  .el-input-number__decrease:hover:not(.is-disabled)
+    ~ .el-input
+    .el-input__inner:not(.is-disabled),
+  .el-input-number__increase:hover:not(.is-disabled)
+    ~ .el-input
+    .el-input__inner:not(.is-disabled) {
+    border-color: $inputBorderPrimaryColor;//brandColorPrimary
+  }
+  .el-textarea__inner:hover,
+  .el-textarea__inner:focus {
+    border-color: $inputBorderPrimaryHoverColor;//brandColorPrimary
+  }*/
+  // .el-textarea__inner {
+  //   border-color: #10568A;
+  //   &:hover { border-color: #10568A; }
+  // }
+  /*日期选择*/
+  /*
+  table.el-date-table {
+    td.end-date span,
+    td.start-date span,
+    td.current:not(.disabled) span {
+      background-color: $inputBorderPrimaryColor;//brandColorPrimary
+    }
+  }
+  div.el-range-editor.is-active {
+    &,
+    &:hover {
+      border-color: $inputBorderPrimaryHoverColor;//brandColorPrimary
+    }
+  }
+*/
+  /*分页*/
+
+
+  /*
+  div.el-pagination.is-background .el-pager li:not(.disabled) {
+    &.active {
+      border-color: $inputBorderPrimaryActiveColor;//brandColorPrimary
+      color:$inputBorderPrimaryActiveColor;//brandColorPrimary
+    }
+
+    &:hover {
+      color: $inputBorderPrimaryHoverColor;//brandColorPrimary
+    }
+  }
+  .ir-crud__pagination div.el-pagination {
+    float: none;
+    text-align: right;
+    .el-pagination__total {
+      float: left;
+    }
+  }
+
+  .el-table td[class],
+  .el-table th[class] {
+    text-align: left;
+  }
+  div.el-table .astrict[class] {
+    width: 100%;
+    margin-left: 0;
+    padding: 0;
+  }
+  */
+}

@@ -1,0 +1,50 @@
+.horizontal {
+  height: 100%;
+
+  .ir-header-horizontal {
+    //width: calc(100% - #{$ir-left-col-width});
+    //margin-left: $ir-left-col-width;
+    width: 100%;
+
+  }
+
+  .ir-newtop {
+    div.ir-sidebar {
+      padding-top: 0
+    }
+  }
+
+  .ir-theme-horizontal {
+    width: 100%;
+    height: 100%;
+    background-color: #f0f2f5;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    //overflow-y: scroll;
+  }
+
+  .element, .outer-container {
+    height: 100%;
+    width: 100%;
+  }
+
+  .outer-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inner-container {
+    height: 100%;
+    left: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+
+  .inner-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .content-horizontal {
+    height: 100%;
+  }
+}
