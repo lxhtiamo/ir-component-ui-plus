@@ -1,7 +1,6 @@
 <template>
     <!-- Created by lin on 2022/2/25/025,name index-->
     <div class="index">
-        <el-input></el-input>
             <el-button class="box">
                 <slot/>
             </el-button>

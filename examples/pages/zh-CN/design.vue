@@ -1,31 +1,6 @@
-<style scoped>
-  .cards {
-    margin: 30px 0 70px;
-  }
-  .card {
-    background: #fbfcfd;
-    height: 204px;
-    text-align: center;
-    
-    img {
-      margin: 40px auto 25px;
-      width: 80px;
-      height: 80px;
-    }
-    h4 {
-      font-size: 18px;
-      color: #1f2d3d;
-      font-weight: normal;
-      margin: 0;
-    }
-    span {
-      font-size: 14px;
-      color: #99a9bf;
-    }
-  }
-</style>
+
 <template>
-  <div>
+  <div class="box-design">
     <h2>设计原则</h2>
     <el-row :gutter="14" class="cards">
       <el-col :xs="12" :sm="6">
@@ -80,3 +55,36 @@
     </ul>
   </div>
 </template>
+<style lang="scss">
+.box-design{
+    >span{
+        line-height: 1.6;
+        font-size: 14px;
+        color: #5e6d82;
+    }
+}
+.cards {
+    margin: 30px 0 70px;
+}
+.card {
+    background: #fbfcfd;
+    height: 204px;
+    text-align: center;
+
+    img {
+        margin: 40px auto 25px;
+        width: 80px;
+        height: 80px;
+    }
+    h4 {
+        font-size: 18px;
+        color: #1f2d3d;
+        font-weight: normal;
+        margin: 0;
+    }
+    span {
+        font-size: 14px;
+        color: #99a9bf;
+    }
+}
+</style>

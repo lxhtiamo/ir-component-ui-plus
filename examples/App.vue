@@ -1,32 +1,53 @@
 <template>
-  <div id="nav">
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
-    <router-link to="/zh">zh</router-link>
-      <LiButton>点我-傲夫靠斯!!!!</LiButton>
-  </div>
-  <router-view/>
+    <div id="app" class="app-box">
+<!--        <MainHeader></MainHeader>
+        <div class="div-content-box">
+            <router-view></router-view>
+        </div>-->
+        <router-link to="/">Home</router-link>====
+        <router-link to="/about">About</router-link>=====
+        <router-link to="/other">other</router-link>
+        <router-view></router-view>
+    </div>
 </template>
 
+
+<script>
+import MainHeader from './components/header';
+export default {
+    //组件
+    // eslint-disable-next-line vue/no-unused-components
+    components: {MainHeader},
+    //传参数
+    props: [],
+    //实体变量
+    data() {
+        return {}
+    },
+    //计算
+    computed: {},
+    //监听
+    watch: {},
+    //初始化
+    created() {
+    },
+    //加载完成
+    mounted() {
+    },
+    //方法
+    methods: {},
+}
+
+</script>
 <style lang="scss">
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
+
+.app-box{
+    height:100%;
+    width:100%;
+}
+.div-content-box{
+    height: calc(100% - 60px);
+    width: 100%;
 }
 
-#nav {
-  padding: 30px;
-
-  a {
-    font-weight: bold;
-    color: #2c3e50;
-
-    &.router-link-exact-active {
-      color: #42b983;
-    }
-  }
-}
 </style>

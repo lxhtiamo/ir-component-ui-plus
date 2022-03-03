@@ -1,9 +1,25 @@
+/*这个是组件安装入口文件,所有新添加的组件都要这里面引入*/
+/*
+* 步骤:
+* 1.import xxx from ' xxx ' 引入组件
+* 2.components添加刚引入的组件
+*
+* */
+
 /*导入组件*/
 import liButton from '../packages/li-button/index.vue';
+import IrTable from '../packages/table/index.js';
+import IrTheme from '../packages/theme/index.js';
+import IrThemeBox from '../packages/theme-box/index.js';
+import IrThemeHorizontal from '../packages/theme-horizontal/index.js';
 
 /*将所有的组件统一放到 components 中*/
 const components = {
     liButton,
+    IrTable,
+    IrTheme,
+    IrThemeBox,
+    IrThemeHorizontal
     //liHelloWorld,
 };
 

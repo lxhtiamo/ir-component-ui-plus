@@ -160,7 +160,7 @@
 			.el-menu-item {
 				box-sizing: border-box;
 			}
-			.el-menu-item,.el-submenu__title {
+			.el-menu-item,.el-sub-menu__title {
 				height: 32px;
 				line-height: 32px;
 				margin: 0 16px 20px;
@@ -174,12 +174,12 @@
 			.el-menu-item:hover {
 				border-radius: 4px;
 			}
-			.el-submenu .el-menu-item {
+			.el-sub-menu .el-menu-item {
 				height: 32px;
 				line-height: 32px;
 			}
 			.el-menu--collapse {
-				.el-menu-item, .el-submenu__title {
+				.el-menu-item, .el-sub-menu__title {
 					margin: 0 0 20px 0;
 				}
 			}

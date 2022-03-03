@@ -160,7 +160,7 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
                   filter: $menuIconFilter;
                 }
             }
-            .el-menu-item.is-active /*.el-submenu.is-opened*/{
+            .el-menu-item.is-active /*.el-sub-menu.is-opened*/{
                 background: $menuItemBgActiveColor;//neutralColorBgSecondary
                 &:hover {
                   background: $menuItemBgActiveColor;
@@ -172,10 +172,10 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
                     color: $menuTextActiveColor;//brandColorPrimary
                 }
         
-                // .el-submenu__title > span {
+                // .el-sub-menu__title > span {
                 //     color: $menuTitleActiveColor;//brandColorPrimary
                 // }
-                .el-submenu__title{
+                .el-sub-menu__title{
                   .icon,.icon_sel{
                     filter: $menuIconActiveFilter;
                   }
@@ -198,8 +198,8 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
             
             
 
-            li.el-submenu {
-                .el-submenu__title {
+            li.el-sub-menu {
+                .el-sub-menu__title {
                     color: $menuTitleColor;//neutralColorTextNormal
                     i{
                         color: $menuArrowColor;//neutralColorTextSecondary
@@ -208,7 +208,7 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
                       filter: $menuIconFilter;
                     }
                 }
-                .el-submenu__title:hover {
+                .el-sub-menu__title:hover {
                     span {
                         color: $menuTitleHoverColor;//brandColorPrimary
                     }
@@ -230,8 +230,8 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
                     }
             
                     .el-menu-item.is-active,
-                    .el-submenu.is-opened {
-                        > .el-submenu__title {
+                    .el-sub-menu.is-opened {
+                        > .el-sub-menu__title {
                             span{
                                 color: $menuTitleActiveColor;//brandColorPrimary
                             }
@@ -262,8 +262,8 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
                     }
                 }
             }
-            .el-submenu.is-opened {
-                > .el-submenu__title  {
+            .el-sub-menu.is-opened {
+                > .el-sub-menu__title  {
                     span{
                         color: $menuTitleActiveColor; //brandColorPrimary
                     }
@@ -314,7 +314,7 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
   
 
   /**/
-  .ir-layout{
+/*  .ir-layout{
     &.ir-theme__hide{
       height: 100%;
     }
@@ -333,7 +333,7 @@ $mainContainerBgColor,$mainContentBgColor,$inputBorderPrimaryColor,$inputBorderP
         }
       }
     }
-  }
+  }*/
   
 
     

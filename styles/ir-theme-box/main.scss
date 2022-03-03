@@ -41,7 +41,7 @@ ul{
         }
         .el-menu{
             background-color: $primary-bg;
-            .el-submenu{
+            .el-sub-menu{
                 background-color: $primary-bg;
                 .el-menu-item{
                     background-color: $primary-bg;
@@ -70,11 +70,12 @@ ul{
     margin-right: $most-spacing;
     align-items: center;
     justify-content: center;
-    img{
+
+}
+    .ir-logo-img-img{
         width: 20px;
         height: 20px;
     }
-}
 .ir-logo_title{display: inline-block;color: $primary-color;font-weight: bolder;}
 .ir-left{z-index: 1999; width: $ir-left-width; }
 .theme-box{
