@@ -4,5 +4,4 @@
 
 #### 创建项目
 
-- Tag
-  - 基于element脚手架
+  - 基于Vue 3.0,使用Element Plus前端UI框架搭建的组件库。

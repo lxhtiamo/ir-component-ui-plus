@@ -3,16 +3,18 @@ import Home from "../../views/Home";
 import Changelog from "../../pages/zh-CN/changelog";
 
 export default [
-  /*  {
+    /*下面是这个组件库主界面,部署时候注意放开注释*/
+    {
         path: '/',
         name: 'Home',
         redirect: '/zh-CN',
-    },*/
-      {
+    },
+    /*这个是组件库测试代码页面,部署测试时候注意注释掉,使用上面的*/
+     /* {
           path: '/',
           name: 'Home',
           component: Home
-      },
+      },*/
     {
         path: '/about',
         name: '关于',
@@ -22,6 +24,10 @@ export default [
         path: '/other',
         name: '其他',
         component: () => import(/* webpackChunkName: "about" */ '../../views/other.vue')
+    },{
+        path: '/gtt',
+        name: '甘特图',
+        component: () => import(/* webpackChunkName: "about" */ '../../views/gtt.vue')
     },
     {
         path: '/zh-CN',
@@ -54,6 +60,7 @@ export default [
         name: '资源',
         component: () => import(/* webpackChunkName: "about" */ '../../pages/zh-CN/resource.vue'),
     },
+    /*组件库的导航*/
     {
         path: '/component',
         name: '组件',
@@ -82,7 +89,26 @@ export default [
             },
             {
                 path: "/component/table",
-                name: '桌面',
+                name: 'table表格',
+                component: Changelog
+            }, {
+                path: "/component/theme",
+                name: 'Theme主题',
+                component: Changelog
+            },
+            {
+                path: "/component/themeBox",
+                name: 'themeBox',
+                component: Changelog
+            },
+            {
+                path: "/component/themeHorizontal",
+                name: 'themeHorizontal',
+                component: Changelog
+            },
+            {
+                path: "/component/gantt",
+                name: '甘特图',
                 component: Changelog
             }
 

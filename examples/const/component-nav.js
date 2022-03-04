@@ -33,22 +33,22 @@ export const menus = [
                 "path": "/table",
                 "title": "Table 表格"
             },
-            /*{
+            {
                 "path": "/theme",
                 "title": "Theme 主题"
             },
             {
-                "path": "/theme-box",
+                "path": "/themeBox",
                 "title": "ThemeBox"
             },
             {
-                "path": "/theme-horizontal",
+                "path": "/themeHorizontal",
                 "title": "ThemeHorizontal 菜单水平主题"
             },
             {
                 "path": "/gantt",
-                "title": "Gantt"
-            }*/
+                "title": "Gantt甘特图"
+            }
 
         ]
     }

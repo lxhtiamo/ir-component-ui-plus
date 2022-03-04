@@ -40,7 +40,7 @@ export default {
         findComponent(val) {
             if (Array.isArray(this.navsData) && this.navsData.length > 0) {
                 for (const mdsElement of this.navsData) {
-                    if (val.path.includes(mdsElement.name)) {
+                    if (val.path.endsWith(mdsElement.name)) {
                         this.currentView = mdsElement.component;
                         return
                     }

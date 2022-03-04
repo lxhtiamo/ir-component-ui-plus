@@ -26,7 +26,7 @@
                         @setCollapse="setCollapse"
                 />
             </div>
-            <div style="height: calc( 100% - 105px);">
+            <div style="height: calc( 100% - 110px);">
                 <div class="outer-container">
                     <div class="inner-container">
                         <div class="content-horizontal">

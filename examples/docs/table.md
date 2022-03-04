@@ -3,17 +3,17 @@
 ### 基础表格
 
 基础的表格展示用法。
-:::demo 当`ir-table`元素中注入`option`对象数组后，在`option`中用`data`属性指定展示的数据，用`label`属性来定义表格的列名,`value`属性来定义表格的值。
+demo 当`ir-table`元素中注入`option`对象数组后，在`option`中用`data`属性指定展示的数据，用`label`属性来定义表格的列名,`value`属性来定义表格的值。
 
 
-:::
+
 
 ### 多行显示表格
 
 表格多行省略。
-:::demo 当`option`中设置了`multipline`为`true`，并且指定`lineClamp`数值。
+demo 当`option`中设置了`multipline`为`true`，并且指定`lineClamp`数值。
 
-:::
+
 
 
 ### Table Attributes

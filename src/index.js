@@ -12,14 +12,15 @@ import IrTable from '../packages/table/index.js';
 import IrTheme from '../packages/theme/index.js';
 import IrThemeBox from '../packages/theme-box/index.js';
 import IrThemeHorizontal from '../packages/theme-horizontal/index.js';
-
+import Gantt from '../packages/gantt/index.js';
 /*将所有的组件统一放到 components 中*/
 const components = {
     liButton,
-    IrTable,
-    IrTheme,
+    IrTable,//表格
+    IrTheme,//主题
     IrThemeBox,
-    IrThemeHorizontal
+    IrThemeHorizontal,
+    Gantt
     //liHelloWorld,
 };
 
