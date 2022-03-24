@@ -7,7 +7,7 @@
 * */
 
 /*导入组件*/
-import liButton from '../packages/li-button/index.vue';
+import liButton from '../packages/li-button/index.vue';//例子
 import IrTable from '../packages/table/index.js';
 import IrTheme from '../packages/theme/index.js';
 import IrThemeBox from '../packages/theme-box/index.js';
