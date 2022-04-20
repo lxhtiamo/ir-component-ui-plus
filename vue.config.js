@@ -25,7 +25,7 @@ module.exports = {
     config.module.rule('js').include.add('/packages').end();
     /*配置解析Markdown文件*/
     config.module.rule('md')
-        .test(/\.md/)
+        .test(/\.md$/)
         .use('vue-loader')
         .loader('vue-loader')
         .end()
