@@ -1,4 +1,5 @@
-import Vue from '../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
 
 export default function scrollIntoView(container, selected) {
   if (Vue.config.globalProperties.$isServer) return;

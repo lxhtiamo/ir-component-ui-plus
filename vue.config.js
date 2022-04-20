@@ -4,6 +4,7 @@ function resolve(dir) {
   return path.resolve(__dirname, dir)
 }
 module.exports = {
+  productionSourceMap:false,
   pages: {
     index: {
       entry: 'examples/main.js', // 运行入口

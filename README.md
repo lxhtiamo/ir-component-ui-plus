@@ -14,4 +14,4 @@
 # npm publish -registry http://218.104.238.200:62189/repository/npm-hosted/
 
 下载依赖
-# npm install —registry=http://218.104.238.200:62189/repository/npm-group/
+# npm install --registry=http://218.104.238.200:62189/repository/npm-group/

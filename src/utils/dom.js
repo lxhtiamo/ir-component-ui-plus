@@ -1,6 +1,7 @@
 /* istanbul ignore next */
 
-import Vue from '../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
 
 const isServer = Vue.config.globalProperties.$isServer;
 const SPECIAL_CHARS_REGEXP = /([:\-_]+(.))/g;

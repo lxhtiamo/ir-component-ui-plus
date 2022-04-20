@@ -1,4 +1,5 @@
-import Vue from '../../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
 import { addClass, removeClass } from '../dom';
 
 let hasModal = false;

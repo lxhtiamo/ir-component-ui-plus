@@ -25,9 +25,9 @@ export default [
         name: '其他',
         component: () => import(/* webpackChunkName: "about" */ '../../views/other.vue')
     },{
-        path: '/gtt',
+        path: '/ganttChart',
         name: '甘特图',
-        component: () => import(/* webpackChunkName: "about" */ '../../views/gtt.vue')
+        component: () => import(/* webpackChunkName: "about" */ '../../views/ganttChart.vue')
     },
     {
         path: '/zh-CN',

@@ -1,4 +1,7 @@
-import Vue from '../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
+
+//import Vue from '../../examples/main.js';
 import { isString, isObject } from './types';
 
 const hasOwnProperty = Object.prototype.hasOwnProperty;

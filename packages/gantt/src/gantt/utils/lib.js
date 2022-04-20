@@ -48,7 +48,6 @@ export class LocalData {
     this._cache = [];
   }
   init(props) {
-    debugger
     const { tasks, links, start, end } = props;
     this._data = this._data || {};
 

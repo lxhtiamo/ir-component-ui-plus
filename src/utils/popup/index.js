@@ -1,4 +1,5 @@
-import Vue from '../../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
 import merge from '../merge';
 import PopupManager from '../popup/popup-manager';
 import getScrollBarWidth from '../scrollbar-width';

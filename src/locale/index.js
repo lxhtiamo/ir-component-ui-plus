@@ -1,5 +1,6 @@
 import defaultLang from '../locale/lang/zh-CN';
-import Vue from '../../examples/main.js';
+import { createApp } from 'vue'
+const Vue = createApp(undefined, undefined);
 import deepmerge from 'deepmerge';
 import Format from './format';
 

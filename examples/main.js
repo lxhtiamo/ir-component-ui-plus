@@ -13,6 +13,7 @@ const app =createApp(App).use(store).use(router)
 app.config.globalProperties.$bus = new mitt()   //使用this.$bus.on替换this.$on
 app.use(ElementPlus);
 app.use(IrComponent);
+//app.config.globalProperties.IrComponent=IrComponent
 app.mount('#app');
 
 export default app
