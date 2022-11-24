@@ -1,7 +1,7 @@
 <!--模块组件注释-->
 <template>
   <div style="height: 100%;width: 100%">
-    <el-form ref="form" :model="form" label-width="150px" style="margin-right: 30px"  :rules="rules" size="medium">
+    <el-form ref="form" :model="form" label-width="150px" style="margin-right: 30px" :rules="rules" size="medium">
       <el-form-item label="上级名称" v-if="showpLevel">
         <el-input maxlength="50" placeholder="请填写上级名称" disabled
                   v-model="form.pName"></el-input>
@@ -11,7 +11,7 @@
         <el-input maxlength="50" placeholder="请填写本级名称"
                   v-model="form.label" @input="changeLabel"></el-input>
       </el-form-item>
-      <el-form-item label="本级值" prop="labelValue" v-if="showLabelValue">
+      <el-form-item label="本级值" prop="labelValue">
         <el-input maxlength="32" placeholder="请填写本级值"
                   v-model="form.labelValue" @input="changeLabelValue"></el-input>
       </el-form-item>
@@ -21,7 +21,7 @@
       <el-form-item label="排序" prop="sort">
         <el-input-number v-model="form.sort" :min="0" :max="10000" label="请输入排序" @change="changeSort"></el-input-number>
       </el-form-item>
-      <el-form-item label="状态 " prop="state" v-if="showState">
+      <el-form-item label="状态 " prop="state">
         <el-radio-group v-model="form.state"  @change="changeState">
           <el-radio label="1">启用</el-radio>
           <el-radio label="0">禁用</el-radio>
@@ -44,15 +44,10 @@ export default {
   name: "add",
   components: {},
   props: {
-    showLabelValue: {
-      type: Boolean,
-      default: true
-    },
     formDetail: {
       type: Object,
     },
     lazy: Boolean,
-    showState: Boolean,
     option: {
       type: Object,
     },
