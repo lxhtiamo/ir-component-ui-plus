@@ -3,74 +3,115 @@
     <div class="about">
         <h1>测试组件11</h1>
         <div style="width: 100%; height: 500px;">
-            <Gantt :taskData="data" @editGantt="editGantt"></Gantt>
+          <div style="width: 100%; height: 100%;">
+            <multiTree :treeData="treeData" :formOption="formOption"></multiTree>
+          </div>
         </div>
     </div>
 
 </template>
 
 <script>
-import Gantt from '../../packages/gantt/index.js';
+import multiTree from '../../packages/multiTree/index.js';
 export default {
     name: 'about',
-    components: {Gantt},
+    components: {multiTree},
     props: [],
     data () {
         return {
-            data: [
+          formOption: {
+            nodeKey:'labelValue',
+            label:'label',
+            labelValue:'labelValue',
+            sort:'sort',
+            state:'state',
+            pId:'pId',
+            leftTitle:'多级树结构列表',
+            labelWidth: 150,
+          },
+          treeData: [
+            {
+              labelValue:'1',
+              pId:'',
+              label:'一级1',
+              children:[
                 {
-                    comments: '',
-                    commentsType: 'delay',
-                    createAreaCode: '520100000000',
-                    createAreaName: '工信局',
-                    createDeptCode: '520100001001',
-                    createDeptName: '办公室',
-                    createTime: '2021-12-15 17:49:19',
-                    createUserName: 'gyadmin',
-                    createUserUnid: '1466249868919676929',
-                    deleteFlag: false,
-                    durationDate: '106',
-                    endTime: '2021-05-31 17:00:00',
-                    level: 1,
-                    num: 1,
-                    proId: '8d83b3636a61b4d70678ae0f78d285fe',
-                    punid: '0',
-                    resourceText: null,
-                    startTime: '2021-01-04 08:00:00',
-                    taskName: '政务监管平台',
-                    unid: 'a808c57ee98f454d944f7720853d6a72',
-                    updateTime: '2022-01-14 11:32:07',
-                    updateUserName: 'gyadmin',
-                    updateUserUnid: '1466249868919676929',
-                    workHours: '11785.95h',
+                  pId:'1',
+                  label:'二级 1-1',
+                  labelValue:'1-1',
+                  children:[
+                    {
+                      pId:'1-1',
+                      labelValue:'1-1-1',
+                      label:'三级 1-1-1'
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              label:'一级 2',
+              labelValue:'2',
+              pId:'',
+              children:[
+                {
+                  pId:'2',
+                  labelValue:'2-1',
+                  label:'二级 2-1',
+                  children:[
+                    {
+                      pId:'2-1',
+                      labelValue:'2-1-1',
+                      label:'三级 2-1-1'
+                    }
+                  ]
                 },
                 {
-                    comments: '',
-                    commentsType: null,
-                    createAreaCode: '520100000000',
-                    createAreaName: '工信局',
-                    createDeptCode: '520100001001',
-                    createDeptName: '办公室',
-                    createTime: '2021-12-15 17:49:19',
-                    createUserName: 'gyadmin',
-                    createUserUnid: '1466249868919676929',
-                    deleteFlag: false,
-                    durationDate: '84.0d',
-                    endTime: '2021-04-29 17:00:00',
-                    level: 2,
-                    num: 2,
-                    proId: '8d83b3636a61b4d70678ae0f78d285fe',
-                    punid: 'a808c57ee98f454d944f7720853d6a72',
-                    resourceText: null,
-                    startTime: '2021-01-04 08:00:00',
-                    taskName: '食品溯源系统',
-                    unid: '761d4ebe3d214806a690a6ff55d0ea26',
-                    updateTime: '2021-12-15 17:49:19',
-                    updateUserName: 'gyadmin',
-                    updateUserUnid: '1466249868919676929',
-                    workHours: '6841.35h',
+                  pId:'2',
+                  labelValue:'2-2',
+                  label:'二级 2-2',
+                  children:[
+                    {
+                      pId:'2-2',
+                      labelValue:'2-2-1',
+                      label:'三级 2-2-1'
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              label:'一级 3',
+              labelValue:'3',
+              pId:'',
+              children:[
+                {
+                  pId:'3',
+                  label:'二级 3-1',
+                  labelValue:'3-1',
+                  children:[
+                    {
+                      pId:'3-1',
+                      labelValue:'3-1-1',
+                      label:'三级 3-1-1'
+                    }
+                  ]
                 },
-            ],
+                {
+                  label:'二级 3-2',
+                  labelValue:'3-2',
+                  pId:'3',
+                  children:[
+                    {
+                      pId:'3-2',
+                      label:'三级 3-2-1',
+                      labelValue:'3-2-1'
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
         }
     },
 

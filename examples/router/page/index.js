@@ -110,6 +110,11 @@ export default [
                 path: "/component/gantt",
                 name: '甘特图',
                 component: Changelog
+            },
+            {
+                path: "/component/multiTree",
+                name: '多级树形结构',
+                component: Changelog
             }
 
         ]

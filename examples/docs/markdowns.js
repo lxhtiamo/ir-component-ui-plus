@@ -14,6 +14,7 @@ import theme from './theme.md';
 import themeBox from './theme-box.md';
 import themeHorizontal from './theme-horizontal.md';
 import gantt from './gantt.md';
+import multiTree from './multiTree.md';
 
 
 /*这个跟name属性要跟路由router里面配置的路径后面的名字一样 比如路由的路径是path: "/component/custom-theme", name要跟后面的一样要不然component.vue识别不到动态的组件*/
@@ -44,6 +45,9 @@ const mds = [{
 }, {
     name: 'gantt',
     component: markRaw(gantt)
+}, {
+    name: 'multiTree',
+    component: markRaw(multiTree)
 }
 ]
 

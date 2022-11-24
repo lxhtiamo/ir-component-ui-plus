@@ -1,12 +1,15 @@
 <template>
   <div class="ir-multiTree" style="display: flex;width: 100%;height: 100%">
-    <div style="width: 30%;overflow: hidden;padding-left: 10px!important;padding-right: 10px;">
+    <div style="width: 20%;overflow: hidden;padding-left: 10px!important;padding-right: 10px;" :style=" { width :showForm?'20%': '100%' } ">
       <div style="display: flex;justify-content: space-between;">
-        <div class="m-div-left-title">{{ formOption.leftTitle ? formOption.leftTitle : '树结构列表' }}</div>
-        <div style="line-height: 60px;cursor: pointer;" @click="addNewData(null,null,-1)">
+        <div class="m-div-left-title">{{ formOption.leftTitle ? formOption.leftTitle : '树结构列表' }}
+          <slot name="titleRight"></slot>
+        </div>
+
+        <div style="height: 60px;cursor: pointer;display: flex;justify-content: center;align-items: center;"
+             @click="addNewData(null,null,-1)" v-if="showAdd">
           <template v-if="!$slots.addIcon">
-            <span><i class="el-icon-circle-plus" style="padding: 8px 8px;color:#3a8ee6" title="新增"></i>
-           </span>
+              <i class="el-icon-circle-plus" style="padding: 8px 8px;color:#3a8ee6" title="新增"></i>
           </template>
           <template v-else>
             <slot name="addIcon"></slot>
@@ -18,17 +21,19 @@
           <el-input
               @clear="clearInput"
               :clearable="closeBtn"
-              @keyup.enter.native="onSearch"
+              @keyup.enter="onSearch"
               style="margin-top: 8px"
               :placeholder="searchText"
               v-model="filterText">
-            <i slot="prefix" class="el-input__icon el-icon-search" style="cursor: pointer" @click="onSearch"></i>
+            <template #prefix>
+              <i  class="el-input__icon el-icon-search" style="cursor: pointer" @click="onSearch"></i>
+            </template>
           </el-input>
         </div>
 
         <el-tree
             :class="searchShow?'tree-height-search':'tree-height-default'"
-            :data="data"
+            :data="dataTree"
             :props="option"
             ref="tree"
             :lazy="lazy"
@@ -42,27 +47,32 @@
             @node-click="handleNodeClick"
             @node-expand="handleNodeExpand"
             :node-key="option.nodeKey">
-          <div class="tree-node" slot-scope="{ node, data }">
-            <span class="tree-label" :title="node.label">{{ node.label }}</span>
-            <span style="height: 100%;display: flex;align-items: center;">
+          <template #default="{ node, data }">
+            <div class="tree-node">
+              <span class="tree-label" :title="node.label">{{ node.label }}</span>
+              <span style="height: 100%;display: flex;align-items: center;">
             <el-dropdown style="height: 100%;">
-            <span class="el-dropdown-link"><i class="el-icon-more icon-rotate" style="height: 100%;padding: 0 8px;
-    display: flex;
-    align-items: center;"></i></span>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item command="1" @click.native.stop="addCurrent(node, data,0)">新增本级</el-dropdown-item>
-              <el-dropdown-item command="2" @click.native.stop="addCurrent(node, data,1)" v-if="node.level<=level">新增下级</el-dropdown-item>
-              <el-dropdown-item command="3" @click.native.stop="removeCurrent(node, data)">删除</el-dropdown-item>
+            <span class="el-dropdown-link">
+              <i class="el-icon-more icon-rotate" style="height: 100%;padding: 0 8px;  display: flex;align-items: center;"></i>
+            </span>
+              <template #dropdown>
+                <el-dropdown-menu>
+              <el-dropdown-item command="1" @click.stop="addCurrent(node, data,0)" v-if="node.level!=1">新增本级</el-dropdown-item>
+              <el-dropdown-item command="2" @click.stop="addCurrent(node, data,1)" v-if="node.level<=level">新增下级</el-dropdown-item>
+             <el-dropdown-item command="3" @click.stop="removeCurrent(node, data)">删除</el-dropdown-item>
               </el-dropdown-menu>
+              </template>
             </el-dropdown>
           </span>
-          </div>
+            </div>
+          </template>
+         
         </el-tree>
       </div>
 
     </div>
     <div style="width: 2px;height: 100%;border-right: 1px solid #E2E2E2;min-height: 400px;display:inline-block;"></div>
-    <div style=" background: #fff;border-radius: 4px;width: calc(70% - 5px)">
+    <div style=" background: #fff;border-radius: 4px;width: calc(80% - 5px)" v-if="showForm">
       <template v-if="currentClickNode">
         <div style="padding-left: 50px;height: 60px;line-height: 60px;font-size: 16px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap">
           {{ rightTitleLabel }}
@@ -72,11 +82,8 @@
                    :label-position="tableOption.labelPosition"
                    :label-width="setPx(tableOption.labelWidth,120)"
                    :model="editForm"
-                   label-width="150px"
                    style="margin-right: 30px;"
-                   size="medium"
-                   :rules="rules"
-          >
+                   :rules="rules">
             <el-form-item label="上级名称" v-if="showpLevel&&currentLevel>1" prop="pId">
               <el-cascader ref="cascader" v-model="editForm.pLevel" :options="cascadeData" :props="cascaderProps" :show-all-levels="showAllLevels"
                            :class="(editForm.pLevel.length>0||!placeholderCascader.includes('请'))?'elInputDemo':'elInputDemo_def'"
@@ -94,17 +101,11 @@
             <template>
               <slot name="item" :form="editForm"></slot>
             </template>
-            <template v-for="(column,index) in columnOption">
-              <el-form-item :label="column.label" :rules="column.rules" :key="index"
-                            :prop="column.prop">
-                <component is="el-select"></component>
-              </el-form-item>
-            </template>
             <el-form-item label="排序" prop="sort">
-              <el-input-number v-model="editForm.sort" :min="0" :max="10000"
+              <el-input-number v-model="editForm.sort" :min="0" :max="10000" style="width: 180px"
                                placeholder="请输入排序" @change="changeSort"></el-input-number>
             </el-form-item>
-            <el-form-item label="状态 " prop="state">
+            <el-form-item label="状态 " prop="state" v-if="showState">
               <el-radio-group v-model="editForm.state" @change="changeState">
                 <el-radio label="1">启用</el-radio>
                 <el-radio label="0">禁用</el-radio>
@@ -112,16 +113,9 @@
             </el-form-item>
           </el-form>
           <div :style="btnStyle">
-            <template>
-              <el-button type="primary" @click="editSave" size="medium" icon="el-icon-check">
+              <el-button type="primary" @click="editSave">
                 保存修改
               </el-button>
-              <!--              <el-button size="medium" icon="el-icon-delete" @click="showEditNo">取消</el-button>-->
-            </template>
-            <!--            <template v-else>
-                          <el-button type="primary" @click="showEdit" size="medium" icon="el-icon-edit">修改
-                          </el-button>
-                        </template>-->
           </div>
         </div>
       </template>
@@ -132,11 +126,11 @@
         </div>
       </template>
     </div>
-    <el-dialog :close-on-click-modal="false" :visible.sync="showAddDialog" v-if='showAddDialog'
+    <el-dialog :close-on-click-modal="false" v-model="showAddDialog" v-if='showAddDialog'
                :title="dialogTitle"
                :before-close="handleClose" width="40%" customClass="treeAddDialogHeight">
-      <add :formDetail="formDetail" v-on:onCloseAdd="closeDialog" ref="add" :lazy=lazy @addSave="addSave" :option="option">
-        <template slot="subItem" slot-scope="scope">
+      <add :formDetail="formDetail" v-on:onCloseAdd="closeDialog" ref="add" :lazy=lazy @addSave="addSave" :option="option" :showLabelValue="showLabelValue">
+        <template v-slot:subItem="scope" >
           <slot name="item" :form="scope.form"></slot>
         </template>
       </add>
@@ -145,11 +139,24 @@
 </template>
 <script>
 import add from "./add"
-
+import _ from "lodash";
+import {nextTick} from "vue"; //lodash 工具类 https://www.lodashjs.com/
 export default {
   name: 'IrMultiTree',
   components: {add},
   props: {
+    addText: {
+      type: String,
+      default: '新增'
+    },
+    showLabelValue: {
+      type: Boolean,
+      default: true
+    },
+    editText: {
+      type: String,
+      default: '编辑'
+    },
     treeData: {
       type: Array
     },
@@ -172,7 +179,14 @@ export default {
         };
       }
     },
-
+    showForm: {
+      type: Boolean,
+      default: true
+    },
+    showState: {
+      type: Boolean,
+      default: true
+    },
     emptyText: {
       type: String,
       default() {
@@ -205,6 +219,10 @@ export default {
     searchShow: {
       type: Boolean,
       default: false
+    },
+    showAdd: {
+      type: Boolean,
+      default: true
     },
     searchMode: {//是否本地搜索,
       type: Boolean,
@@ -248,7 +266,7 @@ export default {
     },
     level: { //默认最多添加的层级深度
       type: Number,
-      default: 3
+      default: 5
     }
   },
   data() {
@@ -263,7 +281,7 @@ export default {
       showSaveBtn: false,
       showAddGoods: false,
       formDetail: {},
-      dialogTitle: '新增',
+      dialogTitle: this.addText,
       showAddDialog: false, //添加的dialog
       showpLevel: false,
       currentLevel: 0,//当前的节点级别
@@ -276,8 +294,6 @@ export default {
       expandedKey: "",
       node: {},
       editForm: {pLevel: [], pData: '', pName: '', pId: '', label: '', labelValue: '', state: '1', sort: 0, remark: '', labelType: ''},
-      data: [],
-      cascadeData: [],
       placeholderCascader: '请选择',
       rules: {
         pLevel: [
@@ -336,6 +352,8 @@ export default {
       tableOption: {},
       node_0: '', // 将node.level == 0的node存起来
       resolve_0: '', // 将node.level == 0的resolve存起来
+      cascadeData:[],
+      dataTree:[],
     }
   },
   watch: {
@@ -366,17 +384,27 @@ export default {
       },
       deep: true,
       immediate: true
-    }
+    },
+    treeData: {
+      handler(newName, oldName) {
+        if (newName) {
+          this.showpLevel = true;
+          this.cascadeData = JSON.parse(JSON.stringify(this.treeData));
+        } else {
+          this.showpLevel = false;
+        }
+      },
+      deep: true,
+      immediate: true
+    },
   },
   computed: {
-    columnOption() {
-      return this.tableOption.column || [];
-    }
+   
   },
   created() {
     if (!this.lazy) {
       if (Array.isArray(this.treeData) && this.treeData.length > 0) {
-        this.data = JSON.parse(JSON.stringify(this.treeData));
+        this.dataTree = JSON.parse(JSON.stringify(this.treeData));
         this.setFirstNode()
       }
     }
@@ -385,24 +413,24 @@ export default {
   mounted() {
   },
   methods: {
-    loadNode(node, resolve, searchText) {
+    loadNode(node, resolve, searchText, clear) {
       if (node.level == 0) {
         this.node_0 = node
         this.resolve_0 = resolve;
         if (this.loadNodeFirst) {
-          this.loadNodeFirst(node, resolve, searchText)
+          this.loadNodeFirst(node, resolve, searchText, clear)
         }
       }
       if (node.level >= 1) {
         if (this.loadNodeOther) {
-          this.loadNodeOther(node, resolve, searchText)
+          this.loadNodeOther(node, resolve, searchText, clear)
         }
       }
       if (this.load) {
-        this.load(node, resolve, searchText);
+        this.load(node, resolve, searchText, clear);
       }
       if (this.loadSearch && searchText) {
-        this.loadSearch(node, resolve, searchText);
+        this.loadSearch(node, resolve, searchText, clear);
       }
     },
     /**
@@ -417,7 +445,7 @@ export default {
     clearInput() {
       if (this.searchShow && this.lazy && this.node_0 && this.resolve_0) { //显示搜索,并且是懒加载,并且已经执行过懒加载了
         this.cleanCurrentData();
-        this.loadNode(this.node_0, this.resolve_0, this.filterText);//从新加载搜索
+        this.loadNode(this.node_0, this.resolve_0, this.filterText, true);//从新加载搜索
       }
     },
     /**
@@ -433,16 +461,32 @@ export default {
       if (this.searchMode) { //本地搜索就返回
         return
       }
-      let str = this.filterText.trim();
-      if (!str && this.filterText.length > 0) {
-        this.$message.warning("不能输入空格搜索")
-      } else {
+      if (this.searchSpecial(this.filterText)){
         if (this.lazy) { //懒加载清空数据回调请求
-          this.cleanCurrentData();
-          if (this.node_0 && this.resolve_0) {
-            this.loadNode(this.node_0, this.resolve_0, this.filterText);//从新加载搜索
+          if (!this.filterText){//如果是空数据
+            this.clearInput()
+          }else {
+            this.cleanCurrentData();
+            if (this.node_0 && this.resolve_0) {
+              this.loadNode(this.node_0, this.resolve_0, this.filterText);//从新加载搜索
+            } 
           }
+         
         }
+      }
+    },
+
+     searchSpecial(value) {
+      if (value) {
+        let reg = /[`@＠#$^&*|￥%％]/im;
+        if (reg.test(value)) {
+          this.$message.warning('请勿输入特殊字符搜索内容')
+          return false;
+        } else {
+          return true;
+        }
+      } else {
+        return true;
       }
     },
 
@@ -527,7 +571,7 @@ export default {
       if (Array.isArray(val) && val.length > 0) {
         let nodes = this.$refs.cascader.getCheckedNodes();
         if (Array.isArray(nodes) && nodes.length > 0) {
-          let id=nodes[0].data[this.cascaderProps.value]
+          let id = nodes[0].data[this.cascaderProps.value]
           if (id == this.editForm[this.option.nodeKey]) {
             this.$message.warning('不能选择本级节点为上级!')
             this.editForm.pLevel = [];
@@ -555,10 +599,16 @@ export default {
      * @Date: 2022-06-16 09:55:11
      *
      */
-    setFirstNode() {
+    setFirstNode(objData) {
       this.$nextTick(() => {
-        this.$refs.tree.setCurrentKey(this.data[0][this.option.nodeKey]);
-        let dataNode = this.$refs.tree.getNode(this.data[0][this.option.nodeKey]);//拿到设置选中节点
+        let dataNode;
+        if (objData) {
+          this.$refs.tree.setCurrentKey(objData[this.option.nodeKey]);
+          dataNode = this.$refs.tree.getNode(objData[this.option.nodeKey]);//拿到设置选中节点
+        } else {
+          this.$refs.tree.setCurrentKey(this.dataTree[0][this.option.nodeKey]);
+          dataNode = this.$refs.tree.getNode(this.dataTree[0][this.option.nodeKey]);//拿到设置选中节点
+        }
         if (dataNode) {
           this.handleNodeClick(dataNode.data, dataNode);//设置选中的节点事件
         }
@@ -580,7 +630,7 @@ export default {
      *
      */
     addSave(data) {
-      this.$emit('addSave', {formData: data, node: this.currentNodeOfAdd})
+      this.$emit('addSave', {formData: data, node: this.currentNodeOfAdd, addType: this.currentNodeOfType})
     },
     /*新增的方法*/
     addData() {
@@ -678,7 +728,8 @@ export default {
     /*设置form新字段*/
     setEditForm(key, value) {
       if (key) {
-        this.$set(this.editForm, key, value);
+        //this.$set(this.editForm, key, value);
+        this.editForm[key]=value
       }
     },
     /**
@@ -720,7 +771,7 @@ export default {
       this.showAddDialog = false;
       if (data) {
         this.addNewNodeData(data, this.currentNodeOfAdd)
-        console.log(this.data)
+        console.log(this.dataTree)
       }
     },
     /**
@@ -739,7 +790,7 @@ export default {
         this.append(formData, node);
       } else {
         if (!this.lazy) {
-          this.data.push(formData);
+          this.append(formData, node);
         }
       }
     },
@@ -795,6 +846,7 @@ export default {
       if (this.$refs.editForm) {
         this.$refs.editForm.clearValidate();
       }
+      this.$emit('nodeClick', this.currentClickNodeData, this.currentClickNode)
     },
     /**
      *
@@ -809,7 +861,8 @@ export default {
       let keysData = Object.keys(dataCopy);
       keysData.forEach(item => {
         if (!Object.hasOwnProperty.call(this.editForm, item)) {
-          this.$set(this.editForm, item, '')
+          //this.$set(this.editForm, item, '')
+          this.editForm[item]=''
         }
       });
       let keys = Object.keys(this.editForm);
@@ -849,9 +902,9 @@ export default {
       if (this.lazy) {
         this.cascadeData = []
       } else {
-        this.cascadeData = JSON.parse(JSON.stringify(this.data))
+        this.cascadeData = _.cloneDeep(this.dataTree);
+        this.setCascadeDataDisable(this.cascadeData, this.editForm[this.option.nodeKey])
       }
-      this.setCascadeDataDisable(this.cascadeData, this.editForm[this.option.nodeKey])
     },
     /**
      *
@@ -862,14 +915,23 @@ export default {
      * @Date: 2022-06-16 09:55:45
      *
      */
-    setCascadeDataDisable(cascadeData, val) {
+    setCascadeDataDisable(cascadeData, val,disabled) {
       if (Array.isArray(cascadeData) && cascadeData.length > 0) {
         for (let argument of cascadeData) {
           if (argument[this.option.nodeKey] == val) {
             argument[this.option.disabled] = true
           }
+          //判断上面传递的是否需要禁用
+          if (disabled){
+            argument[this.option.disabled] = disabled
+          }
           if (argument[this.option.children] && Array.isArray(argument[this.option.children]) && argument[this.option.children].length > 0) {
-            this.setCascadeDataDisable(argument[this.option.children], val)
+            //判断是否已经禁用,禁用就把传给下级遍历也禁用
+            let disabled=false;
+            if (argument[this.option.disabled]){
+              disabled=true
+            }
+            this.setCascadeDataDisable(argument[this.option.children], val,disabled)
           }
         }
       }
@@ -1018,7 +1080,7 @@ export default {
       let currentNode = this.$refs.tree.getNode(data[this.option.nodeKey]); //获取要删除的节点
       let parent = currentNode.parent;//删除节点的父节点
       if (parent.childNodes && parent.childNodes.length == 1) {
-        this.$nextTick(() => {
+        nextTick(() => {
           parent.isLeaf = true;
         })
       }
@@ -1027,7 +1089,7 @@ export default {
       if (this.editForm && this.editForm[this.option.nodeKey] && this.editForm[this.option.nodeKey] == data[this.option.nodeKey]) { //如果删除的节点和已经选中的节点是同一个
         if (parent.level > 0) {
           let parentNode = this.$refs.tree.getNode(parent.data[this.option.nodeKey]);  //同一个就定位父节点去
-          this.$nextTick(() => {
+          nextTick(() => {
             this.$refs.tree.setCurrentKey(parent.data[this.option.nodeKey]);
             this.handleNodeClick(parentNode.data, parentNode);
           });
@@ -1050,7 +1112,7 @@ export default {
         //删除的节点和选中的不是同一个节点就判断父节点被删除了没.如果父节点没有被删除,删除的是其他树枝节点,保持不动
         let selectedNode = this.$refs.tree.getNode(this.editForm[this.option.nodeKey]);
         if (!selectedNode) {//如果选中的节点不存在 就说明删除的节点是选中的节点的整个树枝节点都被删除了
-          this.$nextTick(() => {
+          nextTick(() => {
             let parentNode = this.$refs.tree.getNode(parent.data[this.option.nodeKey]);//拿到删除节点的父节点
             if (parentNode) {
               this.$refs.tree.setCurrentKey(parent.data[this.option.nodeKey]);//设置选中节点
@@ -1135,7 +1197,8 @@ export default {
                   if (current) {
                     //判断是否有下一级
                     if (current.childNodes && Array.isArray(current.childNodes) && current.childNodes.length > 0) {
-                      this.$set(editFormCopy, this.option.children, current.data[this.option.children]);
+                     // this.$set(editFormCopy, this.option.children, current.data[this.option.children]);
+                      editFormCopy[this.option.children]= current.data[this.option.children]
                     }
                     let parent = current.parent
                     if (parent && parent.level > 0) {//节点层级

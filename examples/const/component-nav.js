@@ -48,6 +48,9 @@ export const menus = [
             {
                 "path": "/gantt",
                 "title": "Gantt甘特图"
+            }, {
+                "path": "/multiTree",
+                "title": "多级树形结构"
             }
 
         ]

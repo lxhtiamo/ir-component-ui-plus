@@ -1,7 +1,7 @@
 <!--模块组件注释-->
 <template>
-  <div style="height: 100%;width: 100%">
-    <el-form ref="form" :model="form" label-width="150px" style="margin-right: 30px" :rules="rules" size="medium">
+  <div >
+    <el-form ref="form" :model="form" label-width="150px" style="margin-right: 30px"  :rules="rules">
       <el-form-item label="上级名称" v-if="showpLevel">
         <el-input maxlength="50" placeholder="请填写上级名称" disabled
                   v-model="form.pName"></el-input>
@@ -11,7 +11,7 @@
         <el-input maxlength="50" placeholder="请填写本级名称"
                   v-model="form.label" @input="changeLabel"></el-input>
       </el-form-item>
-      <el-form-item label="本级值" prop="labelValue">
+      <el-form-item label="本级值" prop="labelValue" v-if="showLabelValue">
         <el-input maxlength="32" placeholder="请填写本级值"
                   v-model="form.labelValue" @input="changeLabelValue"></el-input>
       </el-form-item>
@@ -19,22 +19,18 @@
         <slot name="subItem" :form="form"></slot>
       </template>
       <el-form-item label="排序" prop="sort">
-        <el-input-number v-model="form.sort" :min="0" :max="10000" label="请输入排序" @change="changeSort"></el-input-number>
+        <el-input-number v-model="form.sort" :min="0" :max="10000" label="请输入排序" @change="changeSort" style="width: 180px"></el-input-number>
       </el-form-item>
-      <el-form-item label="状态 " prop="state">
+      <el-form-item label="状态 " prop="state" v-if="showState">
         <el-radio-group v-model="form.state"  @change="changeState">
           <el-radio label="1">启用</el-radio>
           <el-radio label="0">禁用</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="confirm" size="small" icon="el-icon-check">保存</el-button>
-        <el-button size="small" icon="el-icon-delete" @click="cancel">取消</el-button>
+        <el-button type="primary" @click="confirm" icon="Check">保存</el-button>
+        <el-button @click="cancel" icon="Delete" >取消</el-button>
       </el-form-item>
-      <!--   <el-form-item v-if="false">
-             <el-button type="primary" @click="delDate" size="small" icon="el-icon-check">保&ensp;存</el-button>
-             <el-button size="small" icon="el-icon-delete">删&ensp;除</el-button>
-         </el-form-item>-->
     </el-form>
   </div>
 </template>
@@ -44,10 +40,18 @@ export default {
   name: "add",
   components: {},
   props: {
+    showLabelValue: {
+      type: Boolean,
+      default: true
+    },
     formDetail: {
       type: Object,
     },
     lazy: Boolean,
+    showState: {
+      type: Boolean,
+      default: true
+    },
     option: {
       type: Object,
     },
@@ -103,11 +107,7 @@ export default {
   },
   mounted() {
   },
-  beforeDestroy() {
-  },
-  
-  destroyed() {
-  },
+
   methods: {
     /**
      *
