@@ -9,7 +9,7 @@
         <div style="height: 60px;cursor: pointer;display: flex;justify-content: center;align-items: center;"
              @click="addNewData(null,null,-1)" v-if="showAdd">
           <template v-if="!$slots.addIcon">
-              <i class="el-icon-circle-plus" style="padding: 8px 8px;color:#3a8ee6" title="新增"></i>
+            <el-icon style="padding: 8px 8px;color:#3a8ee6"  title="新增"><CirclePlusFilled /></el-icon>
           </template>
           <template v-else>
             <slot name="addIcon"></slot>
@@ -26,7 +26,7 @@
               :placeholder="searchText"
               v-model="filterText">
             <template #prefix>
-              <i  class="el-input__icon el-icon-search" style="cursor: pointer" @click="onSearch"></i>
+              <el-icon class="el-input__icon" style="cursor: pointer" @click="onSearch"><search /></el-icon>
             </template>
           </el-input>
         </div>
@@ -53,7 +53,7 @@
               <span style="height: 100%;display: flex;align-items: center;">
             <el-dropdown style="height: 100%;">
             <span class="el-dropdown-link">
-              <i class="el-icon-more icon-rotate" style="height: 100%;padding: 0 8px;  display: flex;align-items: center;"></i>
+              <el-icon style="height: 100%;padding: 0 8px;  display: flex;align-items: center;" class="icon-rotate"><MoreFilled/></el-icon>
             </span>
               <template #dropdown>
                 <el-dropdown-menu>
@@ -66,7 +66,7 @@
           </span>
             </div>
           </template>
-         
+
         </el-tree>
       </div>
 
@@ -399,7 +399,7 @@ export default {
     },
   },
   computed: {
-   
+
   },
   created() {
     if (!this.lazy) {
@@ -469,9 +469,9 @@ export default {
             this.cleanCurrentData();
             if (this.node_0 && this.resolve_0) {
               this.loadNode(this.node_0, this.resolve_0, this.filterText);//从新加载搜索
-            } 
+            }
           }
-         
+
         }
       }
     },
@@ -1225,7 +1225,7 @@ export default {
                         this.$refs.tree.setCurrentKey(key);
                         let node = this.getCurrentNode();
                         if (node) {
-                          this.handleNodeClick(node.data, node);//设置选中的节点事件 
+                          this.handleNodeClick(node.data, node);//设置选中的节点事件
                         }
                       }, 200)
                     });
@@ -1466,4 +1466,139 @@ export default {
 }
 </script>
 <style lang="scss">
+
+
+/*弹窗高度*/
+.treeAddDialogHeight {
+  max-height: 85%;
+}
+/*输入框提示颜色*/
+.elInputDemo {
+  .el-input {
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+      color: #666 !important;
+    }
+
+    input:-moz-placeholder, textarea:-moz-placeholder {
+      color: #666 !important;
+    }
+
+    input::-moz-placeholder, textarea::-moz-placeholder {
+      color: #666 !important;
+    }
+
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder {
+      color: #666 !important;
+    }
+  }
+
+  .el-textarea {
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+      color: #666;
+    }
+
+    input:-moz-placeholder, textarea:-moz-placeholder {
+      color: #666;
+    }
+
+    input::-moz-placeholder, textarea::-moz-placeholder {
+      color: #666;
+    }
+
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder {
+      color: #666;
+    }
+  }
+}
+
+/*输入框提示颜色默认*/
+.elInputDemo_def {
+  .el-input {
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+      color: #C4C4CC !important;
+    }
+
+    input:-moz-placeholder, textarea:-moz-placeholder {
+      color: #C4C4CC !important;
+    }
+
+    input::-moz-placeholder, textarea::-moz-placeholder {
+      color: #C4C4CC !important;
+    }
+
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder {
+      color: #C4C4CC !important;
+    }
+  }
+
+  .el-textarea {
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+      color: #C4C4CC;
+    }
+
+    input:-moz-placeholder, textarea:-moz-placeholder {
+      color: #C4C4CC;
+    }
+
+    input::-moz-placeholder, textarea::-moz-placeholder {
+      color: #C4C4CC;
+    }
+
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder {
+      color: #C4C4CC;
+    }
+  }
+}
+
+
+.tree-node {
+  height: 100%;
+  width: 80%;
+  -ms-flex: 1;
+  flex: 1;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.tree-label {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.m-div-left-title {
+  height: 60px;
+  line-height: 60px;
+  font-size: 16px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: break-word;
+}
+
+.icon-rotate {
+  --webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+
+  &:hover {
+    color: #2d8cf0;
+  }
+}
+.tree-height-default {
+  width: 100%;
+  height: calc(100% - 0px);
+  overflow: auto
+}
+
+.tree-height-search {
+  width: 100%;
+  height: calc(100% - 50px);
+  overflow: auto
+}
 </style>
