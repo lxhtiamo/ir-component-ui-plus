@@ -13,6 +13,7 @@ import IrTheme from '../packages/theme/index.js';
 import IrThemeBox from '../packages/theme-box/index.js';
 import IrThemeHorizontal from '../packages/theme-horizontal/index.js';
 import Gantt from '../packages/gantt/index.js';
+import multiTree from '../packages/multiTree/index.js';
 /*将所有的组件统一放到 components 中*/
 const components = {
     liButton,
@@ -20,7 +21,8 @@ const components = {
     IrTheme,//主题
     IrThemeBox,
     IrThemeHorizontal,
-    Gantt
+    Gantt,
+    multiTree
     //liHelloWorld,
 };
 
